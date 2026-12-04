@@ -40,6 +40,10 @@ a.go{display:block;margin-top:10px;text-align:center;background:#2563eb;color:#f
 .acts{display:flex;gap:6px;margin-top:8px}
 .tg{flex:1;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:9px;font-size:14px}
 .tg.on{background:#111827;color:#fff;border-color:#111827}
+.rules{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px;color:#374151}
+.rules summary{cursor:pointer;font-weight:700;color:#111827}
+.rules ul{margin:6px 0 0;padding-left:18px}
+.rules li{margin:3px 0}
 .empty{display:none;text-align:center;color:#6b7280;padding:30px 0}
 </style>
 </head>
@@ -51,6 +55,15 @@ a.go{display:block;margin-top:10px;text-align:center;background:#2563eb;color:#f
  <div><b id="s-mine">0</b><span>내가 할 일</span></div>
  <div><b id="s-fast">0</b><span>선착순·전원</span></div>
 </div>
+<details class="rules">
+ <summary>📌 참여 규칙 · 필터 기준 (정지 예방 &amp; 실속)</summary>
+ <ul>
+  <li><b>하루 상한</b>: 오전 5건 · 오후 5건 (과도한 연속 응모 지양)</li>
+  <li><b>SNS 댓글</b>: '참여완료'만 복붙 금지 → <b>한 줄 감상 포함 + 30분 이상 간격</b></li>
+  <li><b>제외 기준</b>: 환금성 낮은 굿즈(에코백·달력), 유료 강의·구독 조건 제외</li>
+  <li><b>당첨 기프티콘</b>: 유효기간(보통 1개월) 체크 후 사용 또는 당근·니콘내콘 시세 비교</li>
+ </ul>
+</details>
 <div class="datebox">
  <button type="button" class="datebtn" id="datebtn">전체 날짜</button>
  <div class="datelist" id="datelist"></div>
