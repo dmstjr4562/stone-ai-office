@@ -34,6 +34,7 @@
   --font:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--ink);
@@ -560,7 +561,7 @@ function renderMetrics(c){
     if(k === 'today') sub.textContent = v ? '오늘 자정까지' : '오늘 마감 없음';
     if(k === 'soon') sub.textContent = v ? ('D-3 이내 · 최단 ' + mmdd(soonest)) : '3일 내 마감 없음';
     if(k === 'todo') sub.textContent = overdue ? ('마감 지난 ' + overdue + '건은 따로') : '직접 참여만 남음';
-    if(k === 'done') sub.textContent = v ? '피클이 제출까지 처리' : '아직 완료 없음';
+    if(k === 'done') sub.textContent = v ? '완료로 표시한 이벤트' : '아직 완료 없음';
   }
 }
 
