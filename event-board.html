@@ -55,7 +55,7 @@ h1,h2,h3,p{margin:0}
 .top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s4) 0 var(--s3)}
 .app-title{font-size:var(--t5);line-height:var(--t5l);font-weight:800;letter-spacing:-.035em;display:flex;align-items:center;gap:var(--s1)}
 .app-title .t-emoji{font-size:var(--t5);line-height:1}
-.live{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--green-bg);color:var(--green);font-size:var(--t1);line-height:var(--t1l);font-weight:700;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:var(--s1);height:28px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--green-bg);color:var(--green);font-size:var(--t1);line-height:var(--t1l);font-weight:700;white-space:nowrap}
 .live-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
@@ -91,7 +91,7 @@ h1,h2,h3,p{margin:0}
 .sec-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
 .sec-title{font-size:var(--t4);line-height:var(--t4l);font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:var(--s1)}
 .sec-count{font-size:var(--t1);line-height:var(--t1l);font-weight:700;color:var(--ink2);background:#e9eaee;border-radius:var(--r-pill);padding:4px var(--s1);min-width:36px;text-align:center}
-.group{margin:var(--s2) 0 var(--s1);font-size:var(--t2);line-height:var(--t2l);font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.group{margin:var(--s2) 0 var(--s1);font-size:var(--t2);line-height:var(--t2l);font-weight:700;color:var(--ink2);display:flex;align-items:center;gap:var(--s1)}
 .group-n{font-size:var(--t1);font-weight:700;color:var(--ink3)}
 
 /* 카드 */
@@ -105,17 +105,17 @@ h1,h2,h3,p{margin:0}
 .chip[data-state="past"],.chip[data-state="skip"]{background:var(--gray-bg);color:var(--gray-ink)}
 .chip[data-state="todo"]{background:#eef1f6;color:#475467}
 .card-title{font-size:var(--t3);line-height:var(--t3l);font-weight:700;letter-spacing:-.02em;margin-bottom:var(--s1);min-height:22px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
-.prize{display:flex;gap:6px;font-size:var(--t2);line-height:var(--t2l);font-weight:700;margin-bottom:6px;color:var(--ink)}
+.prize{display:flex;gap:var(--s1);font-size:var(--t2);line-height:var(--t2l);font-weight:700;margin-bottom:var(--s1);color:var(--ink)}
 .prize-ico{flex:none}
 .prize-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .note{font-size:var(--t2);line-height:var(--t2l);color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;min-height:20px}
-.why{margin-top:6px;font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.why{margin-top:var(--s1);font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
 .acts{display:flex;align-items:center;gap:var(--s1);margin:var(--s1) 0 0 calc(var(--s1) * -1)}
 .mini{min-height:44px;padding:0 var(--s1);border-radius:var(--s1);font-size:var(--t1);line-height:var(--t1l);font-weight:700;color:var(--ink3);transition:background .12s ease,color .12s ease}
 .mini:active{background:var(--gray-bg)}
 .mini[aria-pressed="true"]{color:var(--green)}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:6px;padding-top:var(--s2);border-top:1px solid var(--line)}
-.due{display:flex;align-items:center;gap:6px;min-width:0;font-size:var(--t2);line-height:var(--t2l);color:var(--ink2);white-space:nowrap}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-top:var(--s1);padding-top:var(--s2);border-top:1px solid var(--line)}
+.due{display:flex;align-items:center;gap:var(--s1);min-width:0;font-size:var(--t2);line-height:var(--t2l);color:var(--ink2);white-space:nowrap}
 .due-label{font-size:var(--t1);color:var(--ink3)}
 .due b{font-weight:700;color:var(--ink)}
 .dday{font-style:normal;font-size:var(--t1);line-height:var(--t1l);font-weight:700;color:var(--ink3);background:var(--gray-bg);border-radius:var(--r-pill);padding:3px var(--s1)}
@@ -136,7 +136,7 @@ h1,h2,h3,p{margin:0}
 /* 빈·오류 상태 */
 .state{text-align:center;padding:var(--s4) var(--s3);color:var(--ink2)}
 .state-ico{font-size:var(--t5);line-height:1;margin-bottom:var(--s2)}
-.state-title{font-size:var(--t3);line-height:var(--t3l);font-weight:700;color:var(--ink);margin-bottom:6px}
+.state-title{font-size:var(--t3);line-height:var(--t3l);font-weight:700;color:var(--ink);margin-bottom:var(--s1)}
 .state-sub{font-size:var(--t2);line-height:var(--t2l);color:var(--ink3)}
 .state-btn{margin-top:var(--s3);display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 var(--s4);border-radius:var(--r-btn);background:var(--ink);color:#fff;font-size:var(--t2);font-weight:700}
 
@@ -155,7 +155,7 @@ h1,h2,h3,p{margin:0}
 .rules summary::after{content:"▾";margin-left:auto;font-size:var(--t1);color:var(--ink3);transition:transform .16s ease}
 .rules[open] summary::after{transform:rotate(180deg)}
 .rules ul{margin:0 0 var(--s3);padding-left:18px;font-size:var(--t1);line-height:1.5;color:var(--ink2)}
-.rules li{margin-bottom:6px}
+.rules li{margin-bottom:var(--s1)}
 .rules li b{color:var(--ink)}
 .foot{padding:var(--s4) 0 var(--s1);text-align:center;font-size:var(--t1);line-height:var(--t1l);color:var(--ink3)}
 .foot b{color:var(--ink2);font-weight:700}
@@ -337,6 +337,11 @@ function mmdd(s){ if(!s) return ''; var p = String(s).split('-'); return p.lengt
 function dayDiff(s){ var p = String(s).split('-'); if(p.length < 3) return 999; return Math.round((new Date(+p[0], +p[1]-1, +p[2]).getTime() - new Date(TODAY).getTime()) / DAY); }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 
+/* 사유 문장 끝의 "(마감 2026-12-13)"은 카드 아래 마감 줄과 겹치므로 떼어 낸다 */
+function cleanWhy(text){
+  return String(text || '').replace(/\s*\(\s*마감[^)]*\)\s*$/, '').trim();
+}
+
 function lsGet(k){ try { return window.localStorage.getItem(k); } catch(e){ return Object.prototype.hasOwnProperty.call(MEM,k) ? MEM[k] : null; } }
 function lsSet(k,v){ try { window.localStorage.setItem(k,v); } catch(e){ MEM[k] = v; } }
 
@@ -431,8 +436,9 @@ function cardNode(it){
   if(e.note){ note.textContent = e.note; } else { note.hidden = true; }
 
   var why = node.querySelector('[data-f="why"]');
-  if(e.why && (st === 'direct' || st === 'todo' || st === 'past')){
-    why.textContent = (st === 'past' ? '미참여 · ' : '직접 참여 사유 · ') + e.why;
+  var reason = cleanWhy(e.why);
+  if(reason && (st === 'direct' || st === 'todo' || st === 'past')){
+    why.textContent = (st === 'past' ? '미참여 · ' : '직접 참여 사유 · ') + reason;
     why.hidden = false;
   }
 
