@@ -566,7 +566,7 @@ function renderMetrics(c){
     if(!sub) return;
     if(k === 'today') sub.textContent = v ? '오늘 자정까지' : '오늘 마감 없음';
     if(k === 'soon') sub.textContent = v ? ('D-3 이내 · 최단 ' + mmdd(soonest)) : '3일 내 마감 없음';
-    if(k === 'todo') sub.textContent = overdue ? ('마감 지난 ' + overdue + '건은 따로') : '직접 참여만 남음';
+    if(k === 'todo') sub.textContent = v === 0 ? (overdue ? '마감 지난 ' + overdue + '건은 따로' : '할 일 없음') : (overdue ? '마감 지난 ' + overdue + '건은 따로' : '직접 참여만 남음');
     if(k === 'done') sub.textContent = v ? '완료로 표시한 이벤트' : '아직 완료 없음';
   }
 }
