@@ -147,7 +147,7 @@
     "big": false,
     "ownerfix": "me",
     "res": "direct",
-    "why": "네이버 로그인 및 캡차 해제 필요",
+    "why": "네이버 로그인 필수 · 저장된 네이버 비밀번호 불일치로 2회 실패. 네이버 비밀번호 갱신 또는 직접 로그인 필요 (마감 2026-12-09)",
     "note": "일회용품 줄이기 O/X 퀴즈 (네이버폼)",
     "quiz": "",
     "url": "https://naver.me/GCJdQujA"
@@ -280,13 +280,13 @@
     "found": "2026-12-07",
     "kind": "lottery",
     "url": "https://docs.google.com/forms/d/e/1FAIpQLScEJOLY5vQVwepOBbjfd6VdEf2B02PsOG-DzJPSmZvmkKIR6Q/viewform",
-    "why": "원본 보드 16건 중 1건을 복구하지 못해 중복 확인이 완전하지 않음",
+    "why": "피클 대리 제출 완료 (2026-12-07 09:27)",
     "note": "정부 SNS 콘텐츠를 살펴보고 설문에 응답. 경품 응모 시 성명·휴대전화번호와 개인정보 동의 필요. 공식 안내: https://www.korea.kr/news/policyNewsView.do?newsId=148976837",
     "quiz": "",
     "capacity": 500,
     "big": true,
     "ownerfix": "미확인",
-    "res": "direct"
+    "res": "done"
   },
   {
     "id": "e20261207_04",
@@ -297,13 +297,13 @@
     "found": "2026-12-07",
     "kind": "lottery",
     "url": "https://form.naver.com/response/FaJ2txDa0Ob",
-    "why": "원본 보드 16건 중 1건을 복구하지 못해 중복 확인이 완전하지 않음",
+    "why": "피클 대리 제출 완료 (2026-12-07 09:19)",
     "note": "광산구 SNS 이용 경험에 관한 설문. 1인 1회, 당첨 시 입력한 휴대전화로 경품 발송. 공식 안내: https://www.instagram.com/p/DggYpTemI3w/",
     "quiz": "",
     "capacity": 100,
     "big": true,
     "ownerfix": "미확인",
-    "res": "direct"
+    "res": "done"
   },
   {
     "id": "e20261203_03",
