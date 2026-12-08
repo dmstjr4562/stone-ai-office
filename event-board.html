@@ -52,7 +52,10 @@ h1,h2,h3,p{margin:0}
 #event-board{max-width:430px;margin:0 auto;padding:0 var(--s3) calc(var(--s4) + env(safe-area-inset-bottom))}
 
 /* 상단 */
-.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);padding:var(--s4) 0 var(--s3)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);row-gap:var(--s1);flex-wrap:wrap;padding:var(--s4) 0 var(--s3)}
+.top-side{display:flex;align-items:center;gap:var(--s1);margin-left:auto}
+.pill-link{display:inline-flex;align-items:center;height:28px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--surface);color:var(--ink2);font-size:var(--t1);line-height:var(--t1l);font-weight:700;white-space:nowrap;box-shadow:var(--shadow)}
+.pill-link:active{background:var(--gray-bg)}
 .app-title{font-size:var(--t5);line-height:var(--t5l);font-weight:800;letter-spacing:-.035em;display:flex;align-items:center;gap:var(--s1)}
 .app-title .t-emoji{font-size:var(--t5);line-height:1}
 .live{display:inline-flex;align-items:center;gap:var(--s1);height:28px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--green-bg);color:var(--green);font-size:var(--t1);line-height:var(--t1l);font-weight:700;white-space:nowrap}
@@ -183,7 +186,10 @@ h1,h2,h3,p{margin:0}
 
   <header data-slot="header" class="top">
     <h1 class="app-title"><span class="t-emoji" aria-hidden="true">🥇</span>이벤트 보드</h1>
-    <span class="live"><i class="live-dot" aria-hidden="true"></i>Cue 자동 수집</span>
+    <div class="top-side">
+      <a class="pill-link" href="./stats.html" aria-label="통계 화면 열기">📊 통계</a>
+      <span class="live"><i class="live-dot" aria-hidden="true"></i>Cue 자동 수집</span>
+    </div>
   </header>
 
   <section data-slot="metrics" class="metrics" id="metrics" aria-label="한눈에 보기">
