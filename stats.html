@@ -752,6 +752,9 @@ document.getElementById('rec-list').addEventListener('click', function(ev){
   });
 });
 
+/* 입력을 고치면 지난 오류 문구를 지운다 */
+document.getElementById('earn-form').addEventListener('input', function(){ formMsg(''); });
+
 /* 다른 탭에서 장부를 고치면 따라간다 */
 window.addEventListener('storage', function(ev){
   if(ev.key === EKEY){ earnLoad(); renderEarn(); }
