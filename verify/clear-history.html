@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>clear</title>
-<body><p id="r">…</p>
-<script>
-try {
-  var before = localStorage.getItem('ssalmeok_history');
-  localStorage.removeItem('ssalmeok_history');
-  document.getElementById('r').textContent = 'cleared: ' + before;
-} catch (e) { document.getElementById('r').textContent = 'error: ' + e; }
-</script>
