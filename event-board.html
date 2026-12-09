@@ -82,9 +82,11 @@ h1,h2,h3,p{margin:0}
 
 /* 탭 (스크롤 시 상단 고정) */
 .tabs-shell{position:sticky;top:0;z-index:9;margin:0 calc(var(--s3) * -1);padding:var(--s1) var(--s3);background:rgba(246,246,248,.88);-webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:2px;background:#e9eaee;border-radius:var(--r-btn);height:48px}
-.tab{display:flex;align-items:center;justify-content:center;gap:4px;height:44px;border-radius:12px;font-size:var(--t2);line-height:1;font-weight:600;color:var(--ink2);white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.tabs{display:flex;align-items:center;gap:2px;padding:2px;background:#e9eaee;border-radius:var(--r-btn);height:48px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 1 auto;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:3px;height:44px;padding:0 4px;border-radius:12px;font-size:clamp(12px,3.3vw,var(--t2));line-height:1;font-weight:600;color:var(--ink2);white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease}
 .tab-n{font-size:var(--t1);font-weight:700;color:var(--ink3);padding-left:1px}
+.tab-ico{font-size:1em;line-height:1}
 .tab[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgba(17,19,24,.10),0 2px 6px -2px rgba(17,19,24,.12)}
 .tab[aria-selected="true"] .tab-n{color:var(--ink2)}
 .tab:active{transform:scale(.98)}
@@ -163,6 +165,56 @@ h1,h2,h3,p{margin:0}
 .foot{padding:var(--s4) 0 var(--s1);text-align:center;font-size:var(--t1);line-height:var(--t1l);color:var(--ink3)}
 .foot b{color:var(--ink2);font-weight:700}
 
+/* 쌀먹 탭 (설문 패널) — 금액·메모는 이 기기 저장만 */
+#event-board.ssal-on [data-slot="metrics"],
+#event-board.ssal-on [data-slot="banner"]{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-bottom:var(--s3)}
+.kpi{background:var(--surface);border-radius:var(--r-card);padding:var(--s2);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;min-height:92px;min-width:0}
+.kpi-label{font-size:var(--t1);line-height:var(--t1l);font-weight:600;color:var(--ink2);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-v{font-size:var(--t4);line-height:var(--t4l);font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+.kpi-unit{font-size:var(--t1);line-height:1;font-weight:700;color:var(--ink2);margin-left:1px}
+.kpi-sub{font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+
+.pcard{background:var(--surface);border-radius:var(--r-card);padding:var(--s3);box-shadow:var(--shadow);margin-bottom:var(--s2)}
+.pcard-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.pname{font-size:var(--t3);line-height:var(--t3l);font-weight:800;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plink{flex:none;display:inline-flex;align-items:center;gap:2px;height:32px;padding:0 var(--s2);border-radius:var(--r-pill);background:var(--blue-bg);color:var(--blue-ink);font-size:var(--t1);line-height:var(--t1l);font-weight:700}
+.plink:active{background:#dbe4fd}
+.pfields{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field-label{font-size:var(--t1);line-height:var(--t1l);font-weight:600;color:var(--ink3)}
+.pcard > .field{margin-top:var(--s1)}
+.pinput{width:100%;height:44px;padding:0 var(--s2);border:1px solid var(--line);border-radius:var(--r-btn);background:#fbfbfc;color:var(--ink);font-family:inherit;font-size:var(--t3);line-height:var(--t2l);-webkit-appearance:none;appearance:none}
+.pinput::placeholder{color:#a3a9b5;font-weight:500}
+.pinput:focus{outline:none;border-color:var(--ink);background:var(--surface);box-shadow:0 0 0 3px rgba(17,19,24,.06)}
+.pinput[data-f="points"],.pinput[data-f="min"]{font-variant-numeric:tabular-nums;font-weight:700}
+.pstate{display:flex;align-items:center;gap:var(--s1);margin-top:var(--s1);min-height:24px}
+.badge{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 var(--s1);border-radius:var(--r-pill);font-size:var(--t1);line-height:var(--t1l);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.badge[data-s="ok"]{background:var(--green-bg);color:var(--green)}
+.badge[data-s="none"]{background:var(--gray-bg);color:var(--gray-ink)}
+.badge[data-s="short"]{background:var(--amber-bg);color:var(--amber)}
+.pstate-sub{font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.chart{background:var(--surface);border-radius:var(--r-card);padding:var(--s3);box-shadow:var(--shadow);margin-bottom:var(--s2)}
+.chart-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s2);margin-bottom:var(--s2)}
+.chart-title{font-size:var(--t2);line-height:var(--t2l);font-weight:800;letter-spacing:-.02em}
+.chart-max{font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;height:132px}
+.bar{display:flex;flex-direction:column;gap:6px;justify-content:flex-end;min-width:0}
+.bar-track{flex:1;display:flex;align-items:flex-end}
+.bar-fill{width:100%;border-radius:6px 6px 0 0;background:var(--blue);min-height:2px;transition:height .2s ease}
+.bar-fill[data-zero="1"]{background:#e9eaee}
+.bar[data-today="1"] .bar-fill{background:var(--ink)}
+.bar-x{font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar[data-today="1"] .bar-x{color:var(--ink);font-weight:700}
+.ssal-note{padding:var(--s1) var(--s1) 0;font-size:var(--t1);line-height:var(--t1l);color:var(--ink3);word-break:keep-all}
+#ssal-saved{color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
+@media (max-width:359px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){grid-column:1 / -1;min-height:72px}
+  .pfields{grid-template-columns:1fr}
+}
+
 /* 토스트 */
 .toast{position:fixed;left:50%;bottom:calc(var(--s3) + env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:var(--s1);max-width:calc(100% - 32px);min-height:52px;padding:0 var(--s1) 0 var(--s3);border-radius:var(--r-pill);background:#1b1e24;color:#fff;font-size:var(--t2);line-height:var(--t2l);font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translate(-50%,16px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
@@ -213,6 +265,7 @@ h1,h2,h3,p{margin:0}
       <button type="button" class="tab" role="tab" id="tab-done" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="done">완료<span class="tab-n" data-count="done">–</span></button>
       <button type="button" class="tab" role="tab" id="tab-past" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="past">마감 지남<span class="tab-n" data-count="past">–</span></button>
       <button type="button" class="tab" role="tab" id="tab-all" aria-controls="panel" aria-selected="false" tabindex="-1" data-tab="all">전체<span class="tab-n" data-count="all">–</span></button>
+      <button type="button" class="tab" role="tab" id="tab-ssalmeok" aria-controls="ssalmeok-panel" aria-selected="false" tabindex="-1" data-tab="ssalmeok"><span class="tab-ico" aria-hidden="true">🌾</span>쌀먹</button>
     </nav>
   </div>
 
@@ -240,6 +293,43 @@ h1,h2,h3,p{margin:0}
       <p class="state-sub">events.json 응답을 확인해 주세요.</p>
       <button type="button" class="state-btn" id="retry">다시 시도</button>
     </div>
+  </section>
+
+  <section class="panel" data-slot="ssalmeok" id="ssalmeok-panel" role="tabpanel" aria-labelledby="tab-ssalmeok" tabindex="-1" hidden>
+    <div class="sec-head">
+      <h2 class="sec-title">🌾 쌀먹 · 설문 패널</h2>
+      <span class="sec-count" id="ssal-count">5곳</span>
+    </div>
+
+    <div class="kpis" aria-label="쌀먹 요약">
+      <div class="kpi">
+        <span class="kpi-label">총 보유 적립금</span>
+        <p class="kpi-v"><span id="ssal-kpi-total">0</span><span class="kpi-unit">원</span></p>
+        <span class="kpi-sub" id="ssal-kpi-total-sub">5곳 합계</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">환급 가능</span>
+        <p class="kpi-v"><span id="ssal-kpi-ok">0</span><span class="kpi-unit">곳</span></p>
+        <span class="kpi-sub" id="ssal-kpi-ok-sub">기준 미입력 5곳</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">이번 주 적립</span>
+        <p class="kpi-v"><span id="ssal-kpi-week">0</span><span class="kpi-unit">원</span></p>
+        <span class="kpi-sub">7일간 증가분 합</span>
+      </div>
+    </div>
+
+    <div id="ssal-cards"></div>
+
+    <section class="chart" aria-label="최근 7일 적립 차트">
+      <div class="chart-head">
+        <h3 class="chart-title">최근 7일 적립</h3>
+        <span class="chart-max" id="ssal-chart-max">기록 없음</span>
+      </div>
+      <div class="bars" id="ssal-bars" role="group" aria-label="최근 7일 적립 막대"></div>
+    </section>
+
+    <p class="ssal-note">금액·메모는 이 기기에만 저장되며 공개 저장소에 올라가지 않습니다.<span id="ssal-saved" hidden></span></p>
   </section>
 
   <details class="rules" data-slot="rules">
@@ -288,6 +378,37 @@ h1,h2,h3,p{margin:0}
 
   <template id="group-tpl"><h3 class="group" data-slot="group"></h3></template>
 
+  <template id="ssal-card-tpl">
+    <article class="pcard" data-panel="">
+      <div class="pcard-head">
+        <h3 class="pname" data-f="name"></h3>
+        <a class="plink" data-f="link" href="#" target="_blank" rel="noopener noreferrer">사이트 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="pfields">
+        <div class="field">
+          <label class="field-label" data-f="points-label">보유 적립금</label>
+          <input class="pinput" data-f="points" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="0">
+        </div>
+        <div class="field">
+          <label class="field-label" data-f="min-label">최소 환급 기준</label>
+          <input class="pinput" data-f="min" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" placeholder="확인 필요">
+        </div>
+      </div>
+      <div class="pstate">
+        <span class="badge" data-f="badge" data-s="none">기준 미입력</span>
+        <span class="pstate-sub" data-f="basis"></span>
+      </div>
+      <div class="field">
+        <label class="field-label" data-f="mission-label">미완료 미션 / 메모</label>
+        <input class="pinput" data-f="mission" type="text" autocomplete="off" placeholder="예: 기초조사 1건 남음">
+      </div>
+      <div class="field">
+        <label class="field-label" data-f="code-label">내 추천코드 메모</label>
+        <input class="pinput" data-f="code" type="text" autocomplete="off" placeholder="내 코드만 (배포자 코드 제외)">
+      </div>
+    </article>
+  </template>
+
   <template id="fold-tpl">
     <details class="fold" data-slot="fold">
       <summary class="fold-sum"><span class="fold-label" data-f="label"></span><span class="fold-n" data-f="n"></span></summary>
@@ -313,6 +434,7 @@ var LIST = document.getElementById('list');
 var EMPTY = document.getElementById('empty');
 var ERROR = document.getElementById('error');
 var PANEL = document.getElementById('panel');
+var SSAL_PANEL = document.getElementById('ssalmeok-panel');
 var SEC_TITLE = document.getElementById('sec-title');
 var SEC_COUNT = document.getElementById('sec-count');
 var LIVE = document.getElementById('live');
@@ -325,7 +447,8 @@ var META = {
   direct:{title:'☝️ 직접 참여 필요', emptyIco:'☕', emptyTitle:'지금 할 일이 없어요', emptySub:'새 이벤트는 Cue가 찾는 대로 올려 둘게요.'},
   done:{title:'✅ 응모 완료', emptyIco:'🎁', emptyTitle:'아직 완료한 응모가 없어요', emptySub:'직접 참여 탭에서 완료로 표시하면 여기 모입니다.'},
   past:{title:'⏰ 마감 지난 항목', emptyIco:'🧹', emptyTitle:'마감 지난 이벤트가 없어요', emptySub:'정리할 항목이 남지 않았어요.'},
-  all:{title:'🗂 전체 이벤트', emptyIco:'📭', emptyTitle:'아직 이벤트가 없어요', emptySub:'Cue가 새 이벤트를 찾으면 여기에 쌓입니다.'}
+  all:{title:'🗂 전체 이벤트', emptyIco:'📭', emptyTitle:'아직 이벤트가 없어요', emptySub:'Cue가 새 이벤트를 찾으면 여기에 쌓입니다.'},
+  ssalmeok:{title:'🌾 쌀먹 · 설문 패널', emptyIco:'🌾', emptyTitle:'', emptySub:''}
 };
 
 var DAY = 86400000;
@@ -494,14 +617,16 @@ function foldNode(label, list){
 
 /* ── 렌더 ─────────────────────────────────────────────── */
 function render(){
-  var meta = META[TAB];
-  SEC_TITLE.textContent = meta.title;
-
-  var items = itemsFor(TAB);
   var c = counts();
   document.querySelectorAll('[data-count]').forEach(function(el){
     el.textContent = c[el.getAttribute('data-count')] || 0;
   });
+  if(TAB === 'ssalmeok'){ ssalUpdate(); return; }
+
+  var meta = META[TAB];
+  SEC_TITLE.textContent = meta.title;
+
+  var items = itemsFor(TAB);
   SEC_COUNT.textContent = items.length + '건';
 
   var frag = document.createDocumentFragment();
@@ -611,11 +736,16 @@ function selectTab(tab, keepFocus){
     b.tabIndex = on ? 0 : -1;
     if(on && keepFocus) b.focus({preventScroll:true});
   });
-  PANEL.setAttribute('aria-labelledby', 'tab-' + tab);
-  render();
-  var top = PANEL.getBoundingClientRect().top;
+  var isSsal = tab === 'ssalmeok';
+  PANEL.hidden = isSsal;
+  SSAL_PANEL.hidden = !isSsal;
+  document.getElementById('event-board').classList.toggle('ssal-on', isSsal);
+  if(isSsal){ ssalMount(); ssalUpdate(); }
+  else { PANEL.setAttribute('aria-labelledby', 'tab-' + tab); render(); }
+  var box = isSsal ? SSAL_PANEL : PANEL;
+  var top = box.getBoundingClientRect().top;
   if(top < 48 && window.scrollY > 0){
-    var y = PANEL.offsetTop - 56;
+    var y = box.offsetTop - 56;
     window.scrollTo({top: y < 0 ? 0 : y, behavior: reduce() ? 'auto' : 'smooth'});
   }
 }
@@ -708,6 +838,226 @@ function toast(msg, undoFn){
   TOAST_TIMER = setTimeout(function(){ el.classList.remove('on'); UNDO = null; }, undoFn ? 6000 : 2600);
 }
 
+/* ── 쌀먹 · 설문 패널 적립금 ─────────────────────────────
+   금액·메모는 공개 저장소에 올리지 않는다.
+   저장 키: ssalmeok_<패널>_points|min|mission|code, 히스토리 ssalmeok_history({"YYYY-MM-DD": 합계})
+   localStorage를 못 쓰면 기존 보드와 같은 대체 저장소(MEM)를 쓴다. */
+var SSAL_PANELS = [
+  {id:'kiwi',    name:'키위서베이',   url:'https://kiwisurvey.kr/'},
+  {id:'heypoll', name:'헤이폴',       url:'https://www.heypoll.co.kr/'},
+  {id:'tpanel',  name:'티패널',       url:'https://www.tpanel.kr/'},
+  {id:'nown',    name:'나우앤서베이', url:'https://www.nownsurvey.com/panel/svy/lists'},
+  {id:'gallup',  name:'한국갤럽패널', url:'https://panel.gallup.co.kr/Gate/Panel/main.aspx'}
+];
+var SSAL_FIELDS = ['points','min','mission','code'];
+var SSAL_LABEL = {points:'보유 적립금', min:'최소 환급 기준', mission:'미완료 미션 또는 메모', code:'내 추천코드 메모'};
+var ssalMounted = false;
+var ssalTimer = 0;
+var ssalCards = {};
+
+function ssalKey(id, f){ return 'ssalmeok_' + id + '_' + f; }
+function ssalNum(v){
+  var d = String(v == null ? '' : v).replace(/[^0-9]/g, '');
+  if(d === '') return null;
+  var n = parseInt(d, 10);
+  return n > 99999999 ? 99999999 : n;
+}
+function ssalWon(n){ return (n || 0).toLocaleString('ko-KR') + '원'; }
+function ssalComma(n){ return n == null ? '' : n.toLocaleString('ko-KR'); }
+function ssalToday(){ return iso(new Date()); }
+function ssalInp(id, f){ return document.getElementById('ssal-' + id + '-' + f); }
+function ssalVal(id, f){ var el = ssalInp(id, f); return el ? el.value : ''; }
+
+function ssalHistGet(){
+  var raw = lsGet('ssalmeok_history'), o = null;
+  try { o = raw ? JSON.parse(raw) : null; } catch(e){ o = null; }
+  return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+}
+
+function ssalMount(){
+  if(ssalMounted) return;
+  ssalMounted = true;
+  var host = document.getElementById('ssal-cards');
+  var tpl = document.getElementById('ssal-card-tpl');
+
+  SSAL_PANELS.forEach(function(p){
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    node.setAttribute('data-panel', p.id);
+    node.querySelector('[data-f="name"]').textContent = p.name;
+    var a = node.querySelector('[data-f="link"]');
+    a.href = p.url;
+    a.setAttribute('aria-label', p.name + ' 사이트를 새 탭에서 열기');
+    SSAL_FIELDS.forEach(function(f){
+      var inp = node.querySelector('[data-f="' + f + '"]');
+      var id = 'ssal-' + p.id + '-' + f;
+      inp.id = id;
+      var lab = node.querySelector('[data-f="' + f + '-label"]');
+      if(lab) lab.setAttribute('for', id);
+      inp.setAttribute('aria-label', p.name + ' ' + SSAL_LABEL[f]);
+      var v = lsGet(ssalKey(p.id, f));
+      if(f === 'points' || f === 'min') inp.value = ssalComma(ssalNum(v));
+      else inp.value = v == null ? '' : String(v);
+    });
+    ssalCards[p.id] = node;
+    host.appendChild(node);
+  });
+
+  host.addEventListener('input', function(ev){
+    var inp = ev.target;
+    if(!inp || !inp.getAttribute || !inp.getAttribute('data-f')) return;
+    ssalUpdate();
+    clearTimeout(ssalTimer);
+    ssalTimer = setTimeout(ssalSave, 400);
+  });
+  host.addEventListener('change', function(ev){
+    var inp = ev.target;
+    if(inp && inp.getAttribute && inp.getAttribute('data-f')){ clearTimeout(ssalTimer); ssalSave(); }
+  });
+  host.addEventListener('blur', function(ev){
+    var inp = ev.target;
+    if(!inp || !inp.getAttribute || !inp.getAttribute('data-f')) return;
+    var f = inp.getAttribute('data-f');
+    if(f === 'points' || f === 'min'){
+      inp.value = ssalComma(ssalNum(inp.value));
+      clearTimeout(ssalTimer);
+      ssalSave();
+    }
+  }, true);
+
+  ssalSnapshot();
+  ssalUpdate();
+}
+
+/* 저장(입력값 → 이 기기) + 그날 합계를 히스토리에 기록 */
+function ssalSave(){
+  var total = 0;
+  SSAL_PANELS.forEach(function(p){
+    SSAL_FIELDS.forEach(function(f){
+      var el = ssalInp(p.id, f);
+      if(!el) return;
+      if(f === 'points' || f === 'min'){
+        var n = ssalNum(el.value);
+        lsSet(ssalKey(p.id, f), n == null ? '' : String(n));
+        if(f === 'points') total += n || 0;
+      } else {
+        lsSet(ssalKey(p.id, f), el.value);
+      }
+    });
+  });
+  ssalHistPut(total);
+  var now = new Date();
+  var saved = document.getElementById('ssal-saved');
+  if(saved){ saved.textContent = ' · ' + pad(now.getHours()) + ':' + pad(now.getMinutes()) + ' 저장됨'; saved.hidden = false; }
+}
+
+function ssalHistPut(total){
+  if(total <= 0) return;
+  var h = ssalHistGet();
+  h[ssalToday()] = total;
+  var limit = iso(new Date(Date.now() - 60 * DAY));
+  Object.keys(h).forEach(function(k){ if(k < limit) delete h[k]; });
+  lsSet('ssalmeok_history', JSON.stringify(h));
+}
+
+function ssalSnapshot(){
+  var total = 0;
+  SSAL_PANELS.forEach(function(p){ total += ssalNum(ssalVal(p.id, 'points')) || 0; });
+  ssalHistPut(total);
+  return total;
+}
+
+/* 최근 7일 적립 = 하루별 잔액 증가분의 합(증가만 계산) */
+function ssalWeekTotal(total){
+  var h = ssalHistGet();
+  h[ssalToday()] = total;
+  var now = new Date(), sum = 0;
+  for(var i = 0; i < 7; i++){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    var k = iso(d);
+    if(typeof h[k] !== 'number') continue;
+    var prev = 0;
+    for(var j = 1; j <= 30; j++){
+      var pk = iso(new Date(d.getFullYear(), d.getMonth(), d.getDate() - j));
+      if(typeof h[pk] === 'number'){ prev = h[pk]; break; }
+    }
+    var delta = h[k] - prev;
+    if(delta > 0) sum += delta;
+  }
+  return sum;
+}
+
+function ssalChart(total){
+  var host = document.getElementById('ssal-bars');
+  if(!host) return;
+  var h = ssalHistGet();
+  h[ssalToday()] = total;
+  var now = new Date(), days = [], max = 0;
+  for(var i = 6; i >= 0; i--){
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+    var k = iso(d);
+    var v = typeof h[k] === 'number' ? h[k] : null;
+    days.push({k:k, v:v, today:i === 0});
+    if(v != null && v > max) max = v;
+  }
+
+  host.innerHTML = '';
+  days.forEach(function(d){
+    var p = d.k.split('-'), md = (+p[1]) + '/' + (+p[2]);
+    var col = document.createElement('div');
+    col.className = 'bar';
+    if(d.today) col.setAttribute('data-today', '1');
+    col.setAttribute('role', 'img');
+    col.setAttribute('aria-label', (+p[1]) + '월 ' + (+p[2]) + '일 ' + (d.v == null ? '기록 없음' : ssalWon(d.v)));
+
+    var track = document.createElement('div'); track.className = 'bar-track';
+    var fill = document.createElement('div'); fill.className = 'bar-fill';
+    fill.style.height = (max > 0 && d.v ? Math.max(4, Math.round(d.v / max * 100)) : 0) + '%';
+    if(!d.v) fill.setAttribute('data-zero', '1');
+    track.appendChild(fill);
+
+    var x = document.createElement('span'); x.className = 'bar-x'; x.textContent = md;
+    col.appendChild(track); col.appendChild(x);
+    host.appendChild(col);
+  });
+
+  document.getElementById('ssal-chart-max').textContent = max > 0 ? '최대 ' + ssalWon(max) : '기록 없음';
+}
+
+function ssalUpdate(){
+  if(!ssalMounted) return;
+  var total = 0, refund = 0, noMin = 0;
+
+  SSAL_PANELS.forEach(function(p){
+    var pts = ssalNum(ssalVal(p.id, 'points'));
+    var min = ssalNum(ssalVal(p.id, 'min'));
+    total += pts || 0;
+    var card = ssalCards[p.id];
+    if(!card) return;
+    var badge = card.querySelector('[data-f="badge"]');
+    var basis = card.querySelector('[data-f="basis"]');
+    if(min == null || min <= 0){
+      noMin++;
+      badge.setAttribute('data-s', 'none'); badge.textContent = '기준 미입력';
+      basis.textContent = '';
+    } else if((pts || 0) >= min){
+      refund++;
+      badge.setAttribute('data-s', 'ok'); badge.textContent = '환급 가능';
+      basis.textContent = '기준 ' + ssalWon(min);
+    } else {
+      badge.setAttribute('data-s', 'short'); badge.textContent = ssalWon(min - (pts || 0)) + ' 남음';
+      basis.textContent = '기준 ' + ssalWon(min);
+    }
+  });
+
+  document.getElementById('ssal-kpi-total').textContent = total.toLocaleString('ko-KR');
+  document.getElementById('ssal-kpi-total-sub').textContent = total > 0 ? '5곳 합계' : '아직 입력 없음';
+  document.getElementById('ssal-kpi-ok').textContent = refund;
+  document.getElementById('ssal-kpi-ok-sub').textContent = noMin ? '기준 미입력 ' + noMin + '곳' : '5곳 모두 기준 입력';
+  document.getElementById('ssal-count').textContent = refund ? refund + '곳 환급' : '5곳';
+  document.getElementById('ssal-kpi-week').textContent = ssalWeekTotal(total).toLocaleString('ko-KR');
+  ssalChart(total);
+}
+
 /* ── 로드 ─────────────────────────────────────────────── */
 function load(){
   LIST.setAttribute('aria-busy', 'true');
@@ -733,7 +1083,11 @@ function load(){
     });
 }
 document.getElementById('retry').addEventListener('click', load);
-document.addEventListener('visibilitychange', function(){ if(!document.hidden && DATA.length) render(); });
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) return;
+  if(TAB === 'ssalmeok'){ ssalUpdate(); }
+  else if(DATA.length){ render(); }
+});
 
 if('requestAnimationFrame' in window) requestAnimationFrame(load); else load();
 })();
