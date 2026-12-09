@@ -964,13 +964,18 @@ function ssalInp(id, f){ return document.getElementById('ssal-' + id + '-' + f);
 function ssalVal(id, f){ var el = ssalInp(id, f); return el ? el.value : ''; }
 
 function ssalHistGet(){
-  /* JSON history가 있으면 그것을 쓴다(없으면 기존처럼 로컬 스냅샷) */
+  /* 표시용: JSON history가 있으면 그것을 쓴다(없으면 기존처럼 로컬 스냅샷) */
   var rh = SSAL_REMOTE && SSAL_REMOTE.history;
   if(rh && typeof rh === 'object' && !Array.isArray(rh)){
     var out = {}, any = false;
     Object.keys(rh).forEach(function(k){ if(typeof rh[k] === 'number'){ out[k] = rh[k]; any = true; } });
     if(any) return out;
   }
+  return ssalHistLocal();
+}
+
+/* 이 기기에 저장된 스냅샷만 읽는다(저장할 때는 항상 이쪽을 쓴다 — JSON 값을 로컬로 복사하지 않는다) */
+function ssalHistLocal(){
   var raw = lsGet('ssalmeok_history'), o = null;
   try { o = raw ? JSON.parse(raw) : null; } catch(e){ o = null; }
   return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
@@ -1068,7 +1073,7 @@ function ssalSave(editedPanel){
 
 function ssalHistPut(total){
   if(total <= 0) return;
-  var h = ssalHistGet();
+  var h = ssalHistLocal();
   h[ssalToday()] = total;
   var limit = iso(new Date(Date.now() - 60 * DAY));
   Object.keys(h).forEach(function(k){ if(k < limit) delete h[k]; });
