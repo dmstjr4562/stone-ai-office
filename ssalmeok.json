@@ -1,0 +1,12 @@
+{
+ "updated_at": null,
+ "panels": [
+  {"id": "kiwi", "name": "키위서베이", "url": "https://kiwisurvey.kr", "balance": 0, "min": null, "mission": "", "updated_at": null},
+  {"id": "heypoll", "name": "헤이폴", "url": "https://heypoll.co.kr", "balance": 0, "min": null, "mission": "", "updated_at": null},
+  {"id": "tpanel", "name": "티패널", "url": "https://tpanel.kr", "balance": 0, "min": null, "mission": "", "updated_at": null},
+  {"id": "nowsurvey", "name": "나우앤서베이", "url": "https://www.nownsurvey.com", "balance": 0, "min": null, "mission": "", "updated_at": null},
+  {"id": "gallup", "name": "한국갤럽패널", "url": "https://panel.gallup.co.kr", "balance": 0, "min": null, "mission": "", "updated_at": null}
+ ],
+ "history": {},
+ "submissions": []
+}

@@ -165,7 +165,7 @@ h1,h2,h3,p{margin:0}
 .foot{padding:var(--s4) 0 var(--s1);text-align:center;font-size:var(--t1);line-height:var(--t1l);color:var(--ink3)}
 .foot b{color:var(--ink2);font-weight:700}
 
-/* 쌀먹 탭 (설문 패널) — 금액·메모는 이 기기 저장만 */
+/* 쌀먹 탭 (설문 패널) — 적립금은 공개 JSON(ssalmeok.json)이 기준 */
 #event-board.ssal-on [data-slot="metrics"],
 #event-board.ssal-on [data-slot="banner"]{display:none!important}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-bottom:var(--s3)}
@@ -330,7 +330,7 @@ h1,h2,h3,p{margin:0}
       <div class="bars" id="ssal-bars" role="group" aria-label="최근 7일 적립 막대"></div>
     </section>
 
-    <p class="ssal-note">금액·메모는 이 기기에만 저장되며 공개 저장소에 올라가지 않습니다.<span id="ssal-saved" hidden></span></p>
+    <p class="ssal-note">패널 적립금은 셋톡 에이전트 보고로 자동 갱신됩니다(공개 JSON). 추천코드·아이디는 저장하지 않습니다.<span id="ssal-fetched" hidden></span><span id="ssal-saved" hidden></span></p>
   </section>
 
   <details class="rules" data-slot="rules">
@@ -840,9 +840,13 @@ function toast(msg, undoFn){
 }
 
 /* ── 쌀먹 · 설문 패널 적립금 ─────────────────────────────
-   금액·메모는 공개 저장소에 올리지 않는다.
-   저장 키: ssalmeok_<패널>_points|min|mission|code, 히스토리 ssalmeok_history({"YYYY-MM-DD": 합계})
-   localStorage를 못 쓰면 기존 보드와 같은 대체 저장소(MEM)를 쓴다. */
+   적립금·기준·미션은 공개 JSON(./ssalmeok.json)이 기준이다. 셋톡 에이전트가 남긴
+   [쌀먹] 보고를 파서가 JSON에 반영하고, 이 화면은 로드할 때 그 JSON을 fetch해 그린다.
+   · JSON을 못 읽으면(오프라인·file://) 이 기기 저장값으로 폴백한다.
+   · 화면에서 직접 고친 값은 이 기기에만 저장하고, JSON의 패널 updated_at이 더 최신이면
+     JSON 값을 보여주고 로컬 수정은 버린다.
+   · 추천코드 메모(code)는 이 기기에만 둔다(공개 JSON에 넣지 않는다).
+   저장 키: ssalmeok_<패널>_points|min|mission|code|edited, 히스토리 ssalmeok_history({"YYYY-MM-DD": 합계}) */
 var SSAL_PANELS = [
   {id:'kiwi',    name:'키위서베이',   url:'https://kiwisurvey.kr/'},
   {id:'heypoll', name:'헤이폴',       url:'https://www.heypoll.co.kr/'},
@@ -852,11 +856,101 @@ var SSAL_PANELS = [
 ];
 var SSAL_FIELDS = ['points','min','mission','code'];
 var SSAL_LABEL = {points:'보유 적립금', min:'최소 환급 기준', mission:'미완료 미션 또는 메모', code:'내 추천코드 메모'};
+var SSAL_LOCAL_ID = {nowsurvey:'nown'};   /* JSON의 패널 id ↔ 예전 로컬 키 */
+var SSAL_REMOTE = null;
+var SSAL_REMOTE_TRIED = false;
 var ssalMounted = false;
+var ssalMountedIds = '';
 var ssalTimer = 0;
 var ssalCards = {};
 
-function ssalKey(id, f){ return 'ssalmeok_' + id + '_' + f; }
+function ssalLocalId(id){ return SSAL_LOCAL_ID[id] || id; }
+function ssalKey(id, f){ return 'ssalmeok_' + ssalLocalId(id) + '_' + f; }
+
+/* JSON 패널 목록(있으면) — 없으면 기존 내장 목록 */
+function ssalPanelList(){
+  if(SSAL_REMOTE && SSAL_REMOTE.panels && SSAL_REMOTE.panels.length){
+    return SSAL_REMOTE.panels.filter(function(p){ return p && p.id; }).map(function(p){
+      return {id:String(p.id), name:p.name || String(p.id), url:p.url || ''};
+    });
+  }
+  return SSAL_PANELS;
+}
+function ssalRemoteMap(){
+  var m = {};
+  if(SSAL_REMOTE && SSAL_REMOTE.panels) SSAL_REMOTE.panels.forEach(function(p){ if(p && p.id) m[String(p.id)] = p; });
+  return m;
+}
+function ssalRemoteStr(v){ return v == null ? '' : String(v); }
+
+/* 한 필드의 표시값: JSON이 더 최신이면 JSON, 아니면 이 기기 값 */
+function ssalValueFor(p, f){
+  var rp = ssalRemoteMap()[p.id];
+  var remoteAt = rp && rp.updated_at ? String(rp.updated_at) : '';
+  var localAt = lsGet(ssalKey(p.id, 'edited')) || '';
+  var useRemote = !!remoteAt && (!localAt || remoteAt >= localAt);
+  if(f === 'code'){ var cv = lsGet(ssalKey(p.id, f)); return cv == null ? '' : String(cv); }
+  if(useRemote){
+    if(f === 'points') return rp.balance == null ? '' : String(rp.balance);
+    if(f === 'min') return rp.min == null ? '' : String(rp.min);
+    return ssalRemoteStr(rp.mission);
+  }
+  var lv = lsGet(ssalKey(p.id, f));
+  return lv == null ? '' : String(lv);
+}
+
+/* 화면 로드 시 공개 JSON 1회 fetch (캐시 방지 쿼리) */
+function ssalLoad(){
+  SSAL_REMOTE_TRIED = true;
+  return fetch('./ssalmeok.json?v=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(d){
+      if(!d || !Array.isArray(d.panels) || !d.panels.length) throw new Error('bad payload');
+      SSAL_REMOTE = d;
+      ssalSetNote();
+      if(ssalMounted) ssalApplyRemote();
+    })
+    .catch(function(){
+      SSAL_REMOTE = null;
+      ssalSetNote();
+    });
+}
+
+function ssalSetNote(){
+  var el = document.getElementById('ssal-fetched');
+  if(!el) return;
+  var at = SSAL_REMOTE && SSAL_REMOTE.updated_at ? String(SSAL_REMOTE.updated_at) : '';
+  if(!at){ el.hidden = true; el.textContent = ''; return; }
+  var d = new Date(at);
+  if(isNaN(d.getTime())){ el.hidden = true; el.textContent = ''; return; }
+  el.hidden = false;
+  el.textContent = ' · 자동 갱신 ' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+/* JSON이 늦게 도착했을 때: 패널 구성이 같으면 값만 다시 채우고, 다르면 카드를 다시 만든다 */
+function ssalApplyRemote(){
+  if(!ssalMounted) return;
+  var ids = ssalPanelList().map(function(p){ return p.id; }).join(',');
+  if(ids !== ssalMountedIds){ ssalRebuild(); return; }
+  ssalPanelList().forEach(function(p){
+    SSAL_FIELDS.forEach(function(f){
+      var el = ssalInp(p.id, f);
+      if(!el) return;
+      var v = ssalValueFor(p, f);
+      el.value = (f === 'points' || f === 'min') ? ssalComma(ssalNum(v)) : v;
+    });
+  });
+  ssalUpdate();
+}
+
+function ssalRebuild(){
+  var host = document.getElementById('ssal-cards');
+  if(!host) return;
+  host.innerHTML = '';
+  ssalCards = {};
+  ssalMounted = false;
+  ssalMount();
+}
 function ssalNum(v){
   var d = String(v == null ? '' : v).replace(/[^0-9]/g, '');
   if(d === '') return null;
@@ -870,6 +964,13 @@ function ssalInp(id, f){ return document.getElementById('ssal-' + id + '-' + f);
 function ssalVal(id, f){ var el = ssalInp(id, f); return el ? el.value : ''; }
 
 function ssalHistGet(){
+  /* JSON history가 있으면 그것을 쓴다(없으면 기존처럼 로컬 스냅샷) */
+  var rh = SSAL_REMOTE && SSAL_REMOTE.history;
+  if(rh && typeof rh === 'object' && !Array.isArray(rh)){
+    var out = {}, any = false;
+    Object.keys(rh).forEach(function(k){ if(typeof rh[k] === 'number'){ out[k] = rh[k]; any = true; } });
+    if(any) return out;
+  }
   var raw = lsGet('ssalmeok_history'), o = null;
   try { o = raw ? JSON.parse(raw) : null; } catch(e){ o = null; }
   return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
@@ -880,13 +981,15 @@ function ssalMount(){
   ssalMounted = true;
   var host = document.getElementById('ssal-cards');
   var tpl = document.getElementById('ssal-card-tpl');
+  var panels = ssalPanelList();
+  ssalMountedIds = panels.map(function(p){ return p.id; }).join(',');
 
-  SSAL_PANELS.forEach(function(p){
+  panels.forEach(function(p){
     var node = tpl.content.firstElementChild.cloneNode(true);
     node.setAttribute('data-panel', p.id);
     node.querySelector('[data-f="name"]').textContent = p.name;
     var a = node.querySelector('[data-f="link"]');
-    a.href = p.url;
+    a.href = p.url || '#';
     a.setAttribute('aria-label', p.name + ' 사이트를 새 탭에서 열기');
     SSAL_FIELDS.forEach(function(f){
       var inp = node.querySelector('[data-f="' + f + '"]');
@@ -895,7 +998,7 @@ function ssalMount(){
       var lab = node.querySelector('[data-f="' + f + '-label"]');
       if(lab) lab.setAttribute('for', id);
       inp.setAttribute('aria-label', p.name + ' ' + SSAL_LABEL[f]);
-      var v = lsGet(ssalKey(p.id, f));
+      var v = ssalValueFor(p, f);
       if(f === 'points' || f === 'min') inp.value = ssalComma(ssalNum(v));
       else inp.value = v == null ? '' : String(v);
     });
@@ -903,36 +1006,46 @@ function ssalMount(){
     host.appendChild(node);
   });
 
-  host.addEventListener('input', function(ev){
-    var inp = ev.target;
-    if(!inp || !inp.getAttribute || !inp.getAttribute('data-f')) return;
-    ssalUpdate();
-    clearTimeout(ssalTimer);
-    ssalTimer = setTimeout(ssalSave, 400);
-  });
-  host.addEventListener('change', function(ev){
-    var inp = ev.target;
-    if(inp && inp.getAttribute && inp.getAttribute('data-f')){ clearTimeout(ssalTimer); ssalSave(); }
-  });
-  host.addEventListener('blur', function(ev){
-    var inp = ev.target;
-    if(!inp || !inp.getAttribute || !inp.getAttribute('data-f')) return;
-    var f = inp.getAttribute('data-f');
-    if(f === 'points' || f === 'min'){
-      inp.value = ssalComma(ssalNum(inp.value));
+  if(!host.getAttribute('data-bound')){
+    host.setAttribute('data-bound', '1');
+    host.addEventListener('input', function(ev){
+      var inp = ev.target;
+      if(!inp || !inp.getAttribute || !inp.getAttribute('data-f')) return;
+      ssalUpdate();
+      var pid = ssalPanelOf(inp);
       clearTimeout(ssalTimer);
-      ssalSave();
-    }
-  }, true);
+      ssalTimer = setTimeout(function(){ ssalSave(pid); }, 400);
+    });
+    host.addEventListener('change', function(ev){
+      var inp = ev.target;
+      if(inp && inp.getAttribute && inp.getAttribute('data-f')){ clearTimeout(ssalTimer); ssalSave(ssalPanelOf(inp)); }
+    });
+    host.addEventListener('blur', function(ev){
+      var inp = ev.target;
+      if(!inp || !inp.getAttribute || !inp.getAttribute('data-f')) return;
+      var f = inp.getAttribute('data-f');
+      if(f === 'points' || f === 'min'){
+        inp.value = ssalComma(ssalNum(inp.value));
+        clearTimeout(ssalTimer);
+        ssalSave(ssalPanelOf(inp));
+      }
+    }, true);
+  }
 
   ssalSnapshot();
   ssalUpdate();
 }
 
+function ssalPanelOf(inp){
+  var card = inp && inp.closest ? inp.closest('[data-panel]') : null;
+  return card ? card.getAttribute('data-panel') : '';
+}
+
 /* 저장(입력값 → 이 기기) + 그날 합계를 히스토리에 기록 */
-function ssalSave(){
+function ssalSave(editedPanel){
   var total = 0;
-  SSAL_PANELS.forEach(function(p){
+  var stamp = new Date().toISOString();
+  ssalPanelList().forEach(function(p){
     SSAL_FIELDS.forEach(function(f){
       var el = ssalInp(p.id, f);
       if(!el) return;
@@ -944,6 +1057,8 @@ function ssalSave(){
         lsSet(ssalKey(p.id, f), el.value);
       }
     });
+    /* 직접 고친 패널만 수정 시각을 남긴다 → 그 뒤 JSON이 더 최신이면 JSON을 보여준다 */
+    if(editedPanel && p.id === editedPanel) lsSet(ssalKey(p.id, 'edited'), stamp);
   });
   ssalHistPut(total);
   var now = new Date();
@@ -962,7 +1077,7 @@ function ssalHistPut(total){
 
 function ssalSnapshot(){
   var total = 0;
-  SSAL_PANELS.forEach(function(p){ total += ssalNum(ssalVal(p.id, 'points')) || 0; });
+  ssalPanelList().forEach(function(p){ total += ssalNum(ssalVal(p.id, 'points')) || 0; });
   ssalHistPut(total);
   return total;
 }
@@ -1027,8 +1142,9 @@ function ssalChart(total){
 function ssalUpdate(){
   if(!ssalMounted) return;
   var total = 0, refund = 0, noMin = 0;
+  var panels = ssalPanelList();
 
-  SSAL_PANELS.forEach(function(p){
+  panels.forEach(function(p){
     var pts = ssalNum(ssalVal(p.id, 'points'));
     var min = ssalNum(ssalVal(p.id, 'min'));
     total += pts || 0;
@@ -1050,11 +1166,12 @@ function ssalUpdate(){
     }
   });
 
+  var n = panels.length;
   document.getElementById('ssal-kpi-total').textContent = total.toLocaleString('ko-KR');
-  document.getElementById('ssal-kpi-total-sub').textContent = total > 0 ? '5곳 합계' : '아직 입력 없음';
+  document.getElementById('ssal-kpi-total-sub').textContent = total > 0 ? n + '곳 합계' : '아직 입력 없음';
   document.getElementById('ssal-kpi-ok').textContent = refund;
-  document.getElementById('ssal-kpi-ok-sub').textContent = noMin ? '기준 미입력 ' + noMin + '곳' : '5곳 모두 기준 입력';
-  document.getElementById('ssal-count').textContent = refund ? refund + '곳 환급' : '5곳';
+  document.getElementById('ssal-kpi-ok-sub').textContent = noMin ? '기준 미입력 ' + noMin + '곳' : n + '곳 모두 기준 입력';
+  document.getElementById('ssal-count').textContent = refund ? refund + '곳 환급' : n + '곳';
   document.getElementById('ssal-kpi-week').textContent = ssalWeekTotal(total).toLocaleString('ko-KR');
   ssalChart(total);
 }
@@ -1086,11 +1203,12 @@ function load(){
 document.getElementById('retry').addEventListener('click', load);
 document.addEventListener('visibilitychange', function(){
   if(document.hidden) return;
-  if(TAB === 'ssalmeok'){ ssalUpdate(); }
+  if(TAB === 'ssalmeok'){ ssalLoad(); ssalUpdate(); }
   else if(DATA.length){ render(); }
 });
 
-if('requestAnimationFrame' in window) requestAnimationFrame(load); else load();
+if('requestAnimationFrame' in window) requestAnimationFrame(function(){ load(); ssalLoad(); });
+else { load(); ssalLoad(); }
 })();
 </script>
 </body>
