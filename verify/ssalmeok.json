@@ -1,0 +1,56 @@
+{
+ "note": "검증용 샘플 데이터 — 실제 적립금 아님",
+ "updated_at": "2026-12-09T10:33:47+09:00",
+ "panels": [
+  {
+   "id": "kiwi",
+   "name": "키위서베이",
+   "url": "https://kiwisurvey.kr",
+   "balance": 4700,
+   "min": 10000,
+   "mission": "샘플 미션",
+   "updated_at": "2026-12-09T10:33:47+09:00"
+  },
+  {
+   "id": "heypoll",
+   "name": "헤이폴",
+   "url": "https://heypoll.co.kr",
+   "balance": 12000,
+   "min": 10000,
+   "mission": "",
+   "updated_at": "2026-12-09T10:33:47+09:00"
+  },
+  {
+   "id": "tpanel",
+   "name": "티패널",
+   "url": "https://tpanel.kr",
+   "balance": 0,
+   "min": null,
+   "mission": "",
+   "updated_at": null
+  },
+  {
+   "id": "nowsurvey",
+   "name": "나우앤서베이",
+   "url": "https://www.nownsurvey.com",
+   "balance": 0,
+   "min": null,
+   "mission": "",
+   "updated_at": null
+  },
+  {
+   "id": "gallup",
+   "name": "한국갤럽패널",
+   "url": "https://panel.gallup.co.kr",
+   "balance": 0,
+   "min": null,
+   "mission": "",
+   "updated_at": null
+  }
+ ],
+ "history": {
+  "2026-12-08": 15000,
+  "2026-12-09": 16700
+ },
+ "submissions": []
+}
