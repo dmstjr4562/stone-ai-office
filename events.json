@@ -272,6 +272,23 @@
   "res": "done"
  },
  {
+  "id": "e20261210_02",
+  "title": "2026년 광명시 10대 뉴스 선정 설문조사",
+  "org": "광명시",
+  "prize": "커피 기프티콘",
+  "end": "2026-12-10",
+  "found": "2026-12-10",
+  "kind": "lottery",
+  "url": "https://form.naver.com/response/E07Gy1p5sBE",
+  "why": "당첨자 500명. 네이버폼 응답 페이지가 열립니다.",
+  "note": "광명시 공식 블로그 안내 기준 27개 뉴스를 1~5점으로 평가. 오늘 마감, 당첨자는 개별 연락. 로그인 필요 여부와 거주지 제한은 미확인.",
+  "quiz": "",
+  "capacity": 500,
+  "big": true,
+  "ownerfix": "미확인",
+  "res": "direct"
+ },
+ {
   "id": "e20261206_11",
   "title": "한국문학번역원 하반기 대표 웹사이트 이용자 만족도 조사",
   "org": "한국문학번역원",
@@ -609,6 +626,40 @@
   "capacity": 27,
   "big": true,
   "ownerfix": "미확인",
+  "res": "direct"
+ },
+ {
+  "id": "e20261210_03",
+  "title": "2026년 경기도 온라인 여론조사 연말 신규 패널 가입 이벤트",
+  "org": "경기도",
+  "prize": "GS25 모바일 상품권 3,000원권",
+  "end": "2026-12-20",
+  "found": "2026-12-10",
+  "kind": "lottery",
+  "url": "https://survey.gg.go.kr/app/member/agreeMent.do",
+  "why": "1,000명 추첨. 신규 패널 가입과 본인인증 필요.",
+  "note": "경기·서울·인천 거주 만 14세 이상 대상. 행사 기간 중 신규 가입자 가운데 추첨.",
+  "quiz": "",
+  "capacity": 1000,
+  "big": true,
+  "ownerfix": "hp",
+  "res": "direct"
+ },
+ {
+  "id": "e20261210_01",
+  "title": "2026년 외교부 공공데이터 대국민 수요조사",
+  "org": "외교부",
+  "prize": "모바일 기프티콘 1만원 상당",
+  "end": "2026-12-31",
+  "found": "2026-12-10",
+  "kind": "lottery",
+  "url": "https://www.epeople.go.kr/nep/thk/qstnr/selectQstnrThinkBoxDetailPage.npaid?ideaRegNo=1AE-2611-0001273",
+  "why": "전 국민 참여 가능. 경품 수령을 위해 국민신문고 로그인 또는 설문 마지막 문항에 휴대전화번호 입력 필요.",
+  "note": "국민생각함 공식 설문. 개인정보 입력·이용 동의 필요.",
+  "quiz": "",
+  "capacity": 50,
+  "big": true,
+  "ownerfix": "hp",
   "res": "direct"
  }
 ]
