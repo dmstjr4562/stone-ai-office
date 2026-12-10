@@ -323,6 +323,23 @@
   "res": "done"
  },
  {
+  "id": "e20261210_04",
+  "title": "2026년 하반기 한국문학번역원 대표 웹사이트 이용자 만족도 조사",
+  "org": "한국문학번역원",
+  "prize": "배달의민족 상품권 1만원권",
+  "end": "2026-12-11",
+  "found": "2026-12-10",
+  "kind": "lottery",
+  "url": "https://forms.gle/Cpe4AwimesDYkiww7",
+  "why": "1만원 상당 경품",
+  "note": "경품 대상이 되려면 필수·선택 문항을 모두 작성해야 합니다. 공식 안내: https://ltikorea.or.kr/kr/board/notice/boardView.do?bbsIdx=16057",
+  "quiz": "",
+  "capacity": 50,
+  "big": true,
+  "ownerfix": "미확인",
+  "res": "2026-12-22 웹사이트 공지"
+ },
+ {
   "id": "e20261204_01",
   "title": "[이벤트] 대한민국 정부 SNS 디지털 소통 온라인 조사",
   "org": "문화체육관광부 국민소통실",
@@ -644,6 +661,23 @@
   "big": true,
   "ownerfix": "hp",
   "res": "direct"
+ },
+ {
+  "id": "e20261210_05",
+  "title": "2026년 한국잡월드 누리집 만족도 조사",
+  "org": "한국잡월드",
+  "prize": "올리브영 모바일상품권 2만원권",
+  "end": "2026-12-20",
+  "found": "2026-12-10",
+  "kind": "lottery",
+  "url": "https://docs.google.com/forms/d/e/1FAIpQLSe9W_TFhpwSO7SP9OE5DnK8O9bmBKIshc4BiREwvV8GdbrYbg/viewform",
+  "why": "2만원 상당 경품",
+  "note": "한국잡월드 누리집 이용자 대상. 공식 안내: https://www.koreajobworld.or.kr/boardView.do?bid=1&mid=42&idx=56310",
+  "quiz": "",
+  "capacity": 30,
+  "big": true,
+  "ownerfix": "미확인",
+  "res": "2026-12-23 개별 통지"
  },
  {
   "id": "e20261210_01",
