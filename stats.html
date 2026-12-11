@@ -143,6 +143,31 @@ h1,h2,h3,p,ul{margin:0}
 .rec-del:hover{color:var(--ink)}
 .note-line{margin-top:var(--s2);font-size:var(--t1);line-height:var(--t1l);color:var(--ink3)}
 
+/* 오늘 진행 게이지 (오전 5 · 오후 5) */
+.gauge{display:grid;grid-template-columns:1fr 1fr;gap:var(--s1);margin-top:var(--s2)}
+.g-seg{height:14px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
+.g-fill{display:block;height:100%;width:0;border-radius:var(--r-pill);background:var(--blue);transition:width .3s ease}
+.g-seg:nth-child(2) .g-fill{background:var(--amber)}
+.g-fill[data-over="1"]{background:#b02a4c}
+
+/* 처리 주체별 */
+.who{display:flex;flex-direction:column;gap:var(--s2)}
+.who-row{display:grid;grid-template-columns:72px minmax(0,1fr) 116px;align-items:center;gap:var(--s2)}
+.who-name{font-size:var(--t2);line-height:var(--t2l);font-weight:700;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who-track{height:8px;border-radius:var(--r-pill);background:var(--line);overflow:hidden}
+.who-fill{display:block;height:100%;border-radius:var(--r-pill);background:var(--blue)}
+.who-row[data-w="단무지"] .who-fill{background:var(--amber)}
+.who-row[data-w="은석님"] .who-fill{background:var(--green)}
+.who-row[data-w="미확인"] .who-fill{background:var(--ink3)}
+.who-val{font-size:var(--t1);line-height:var(--t1l);color:var(--ink2);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 기기 간 백업 */
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s2)}
+.btn-row .add-btn{grid-column:auto}
+.add-btn.sec{background:var(--gray-bg);color:var(--ink)}
+.add-btn.sec:active{background:var(--line)}
+.ta{height:auto;min-height:96px;padding:var(--s1) var(--s2);font-size:var(--t1);line-height:var(--t1l);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+
 /* 빈·오류 상태 */
 .state{text-align:center;padding:var(--s4) var(--s3);color:var(--ink2);background:var(--surface);border-radius:var(--r-card);box-shadow:var(--shadow);margin-bottom:var(--s2)}
 .state-ico{font-size:var(--t5);line-height:1;margin-bottom:var(--s2)}
@@ -211,6 +236,41 @@ h1,h2,h3,p,ul{margin:0}
         <p class="metric-v c-amber"><span id="kpi-cash">–</span><span class="unit">원</span></p>
         <p class="metric-sub" id="sub-cash">불러오는 중</p>
       </div>
+    </section>
+
+    <section class="block" aria-labelledby="hcap">
+      <div class="block-head">
+        <h2 class="block-title" id="hcap"><span aria-hidden="true">⚡</span>오늘 진행</h2>
+        <span class="block-meta" id="cap-meta">–</span>
+      </div>
+      <div class="earn-nums">
+        <div class="earn-num">
+          <span class="earn-label">오전</span>
+          <span class="earn-v"><span class="v" id="cap-am">0</span><span class="won">/ 5건</span></span>
+        </div>
+        <div class="earn-num">
+          <span class="earn-label">오후</span>
+          <span class="earn-v"><span class="v" id="cap-pm">0</span><span class="won">/ 5건</span></span>
+        </div>
+        <div class="earn-num">
+          <span class="earn-label">남은 여유</span>
+          <span class="earn-v"><span class="v" id="cap-left">10</span><span class="won">건</span></span>
+        </div>
+      </div>
+      <div class="gauge" id="cap-gauge" role="img" aria-label="오늘 상한 대비 진행률">
+        <div class="g-seg"><i class="g-fill" id="cap-am-fill"></i></div>
+        <div class="g-seg"><i class="g-fill" id="cap-pm-fill"></i></div>
+      </div>
+      <p class="note-line" id="cap-note">상한은 오전 5건·오후 5건 · 제출 기록에 적힌 시각 기준</p>
+    </section>
+
+    <section class="block" aria-labelledby="hwho">
+      <div class="block-head">
+        <h2 class="block-title" id="hwho"><span aria-hidden="true">🧑‍💻</span>처리 주체별</h2>
+        <span class="block-meta" id="who-meta">–</span>
+      </div>
+      <div class="who" id="who-rows"></div>
+      <p class="state-sub" id="empty-who" hidden>처리 기록이 없어요.</p>
     </section>
 
     <section class="block" aria-labelledby="h14">
@@ -295,6 +355,20 @@ h1,h2,h3,p,ul{margin:0}
     <ul class="rec-list" id="rec-list"></ul>
     <p class="state-sub" id="rec-empty" hidden>아직 기록이 없어요. 첫 수입을 적어 두면 여기 쌓입니다.</p>
     <p class="note-line" id="store-note">이 기기에만 저장됩니다 · 브라우저 데이터를 지우면 함께 사라져요.</p>
+  </section>
+
+  <section class="block" aria-labelledby="hbak">
+    <div class="block-head">
+      <h2 class="block-title" id="hbak"><span aria-hidden="true">💾</span>기기 간 백업</h2>
+      <span class="block-meta">JSON</span>
+    </div>
+    <p class="note-line">수익 장부·완료 표시·급함 표시를 JSON 한 덩어리로 복사해 다른 기기에 그대로 붙여넣을 수 있어요.</p>
+    <div class="btn-row">
+      <button type="button" class="add-btn" id="backup-copy">📋 복사</button>
+      <button type="button" class="add-btn sec" id="backup-import">⬇ 불러오기</button>
+    </div>
+    <textarea class="input ta" id="backup-text" rows="5" placeholder="백업 복사한 JSON을 붙여넣고 '불러오기'를 누르세요" spellcheck="false" aria-label="백업 JSON 붙여넣기"></textarea>
+    <p class="form-msg" id="backup-msg" role="alert" hidden></p>
   </section>
 
   <footer class="foot">
@@ -558,6 +632,230 @@ function renderDue(){
   });
 }
 
+/* ── 처리 주체 · 오늘 진행 ────────────────────────────────
+   누가 처리했는지는 handler(우선) → why·note 문구 → ownerfix(me=은석님, hp=자동이) 순서로 정한다.
+   오늘 진행은 제출 기록에 적힌 시각(또는 이 기기에서 완료를 누른 시각 done_at_<id>)을 센다. */
+function handlerOf(e){
+  var h = String(e.handler || '');
+  if(/자동이|단무지|은석님/.test(h)) return h.indexOf('단무지') >= 0 ? '단무지' : (h.indexOf('은석') >= 0 ? '은석님' : '자동이');
+  var t = String(e.why || '') + ' ' + String(e.note || '') + ' ' + String(e.res || '');
+  if(t.indexOf('단무지') >= 0) return '단무지';
+  if(/은석님[^.]{0,24}직접\s*제출/.test(t)) return '은석님';
+  if(/피클\s*대리|자동이[^.]{0,24}제출/.test(t)) return '자동이';
+  if(e.ownerfix === 'me') return '은석님';
+  if(e.ownerfix === 'hp') return '자동이';
+  return '미확인';
+}
+
+function mkDate(day, h, mi){
+  var p = String(day).split('-');
+  if(p.length < 3) return null;
+  var d = new Date(+p[0], +p[1] - 1, +p[2], h ? +h : 12, mi ? +mi : 0);
+  return isNaN(d.getTime()) ? null : d;
+}
+
+function doneAtOf(e){
+  var at = lsGet('done_at_' + e.id);
+  if(at){
+    var d = new Date(at);
+    if(!isNaN(d.getTime())) return d;
+  }
+  var t = String(e.why || '') + ' ' + String(e.note || '');
+  var m = /제출\s*완료[^\d()]{0,6}[([\]]?\s*(20\d{2}-\d{2}-\d{2})(?:[^\d]{0,3}(\d{1,2}):(\d{2}))?/.exec(t);
+  if(m) return mkDate(m[1], m[2], m[3]);
+  m = /(20\d{2}-\d{2}-\d{2})(?:\s+(\d{1,2}):(\d{2}))?\s*[)·]?\s*제출/.exec(t);
+  if(m) return mkDate(m[1], m[2], m[3]);
+  m = /제출\s*완료\s*\(?\s*(\d{1,2})-(\d{1,2})\)?/.exec(t);
+  if(m) return mkDate(TODAY.slice(0, 4) + '-' + pad(+m[1]) + '-' + pad(+m[2]));
+  return null;
+}
+
+function renderToday(){
+  var CAP = 5, am = 0, pm = 0;
+  DATA.forEach(function(e){
+    if(!isDone(e)) return;
+    var d = doneAtOf(e);
+    if(!d || iso(d) !== TODAY) return;
+    if(d.getHours() < 12) am++; else pm++;
+  });
+  var total = am + pm;
+  document.getElementById('cap-am').textContent = num(am);
+  document.getElementById('cap-pm').textContent = num(pm);
+  document.getElementById('cap-left').textContent = num(Math.max(0, CAP * 2 - total));
+  document.getElementById('cap-meta').textContent = num(total) + ' / ' + num(CAP * 2) + '건';
+
+  [['cap-am-fill', am], ['cap-pm-fill', pm]].forEach(function(p){
+    var f = document.getElementById(p[0]);
+    var pct = Math.round(p[1] / CAP * 100);
+    f.style.width = Math.min(100, pct) + '%';
+    if(p[1] > CAP) f.setAttribute('data-over', '1'); else f.removeAttribute('data-over');
+  });
+  document.getElementById('cap-gauge').setAttribute('aria-label',
+    '오늘 오전 ' + am + '건, 오후 ' + pm + '건, 상한 오전 5건 오후 5건');
+
+  var note = document.getElementById('cap-note');
+  if(!total) note.textContent = '아직 오늘 기록이 없어요 · 제출 기록에 적힌 시각 기준';
+  else if(am > CAP || pm > CAP) note.textContent = '상한을 넘었어요 · 연속 응모는 제재 위험이 있어요';
+  else note.textContent = '상한은 오전 5건·오후 5건 · 제출 기록에 적힌 시각 기준';
+}
+
+function renderWho(){
+  var order = ['자동이', '단무지', '은석님', '미확인'];
+  var label = {자동이:'자동이', 단무지:'단무지', 은석님:'은석님 직접', 미확인:'미확인'};
+  var g = {}, doneAll = 0, waitAll = 0;
+  order.forEach(function(k){ g[k] = {done:0, wait:0}; });
+
+  DATA.forEach(function(e){
+    if(isSkipped(e)) return;
+    var h = handlerOf(e);
+    if(!g[h]) g[h] = {done:0, wait:0};
+    if(isDone(e)){ g[h].done++; doneAll++; }
+    else if(e.end >= TODAY){ g[h].wait++; waitAll++; }
+  });
+
+  var box = document.getElementById('who-rows');
+  var empty = document.getElementById('empty-who');
+  box.innerHTML = '';
+  document.getElementById('who-meta').textContent = DATA.length ? ('완료 ' + num(doneAll) + ' · 대기 ' + num(waitAll)) : '0건';
+  if(!DATA.length){ empty.hidden = false; return; }
+  empty.hidden = true;
+
+  order.forEach(function(k){
+    var r = g[k];
+    if(!r || (!r.done && !r.wait)) return;
+    var row = el('div', 'who-row');
+    row.setAttribute('data-w', k);
+    row.appendChild(el('span', 'who-name', label[k]));
+    var track = el('div', 'who-track');
+    var fill = el('i', 'who-fill');
+    var share = r.done + r.wait ? Math.round(r.done / (r.done + r.wait) * 100) : 0;
+    fill.style.width = share + '%';
+    track.appendChild(fill);
+    row.appendChild(track);
+    row.appendChild(el('span', 'who-val', '완료 ' + num(r.done) + ' · 대기 ' + num(r.wait)));
+    row.setAttribute('aria-label', label[k] + ' 완료 ' + r.done + '건, 대기 ' + r.wait + '건');
+    box.appendChild(row);
+  });
+}
+
+/* ── 기기 간 백업 (JSON) ───────────────────────────────── */
+function collectPrefixed(prefix, excludePrefix){
+  var out = {};
+  try {
+    var src = window.localStorage;
+    for(var i = 0; i < src.length; i++){
+      var k = src.key(i);
+      if(!k || k.indexOf(prefix) !== 0) continue;
+      if(excludePrefix && k.indexOf(excludePrefix) === 0) continue;
+      out[k.slice(prefix.length)] = src.getItem(k);
+    }
+  } catch(e){ /* 저장소를 못 쓰면 아래 MEM에서 가져온다 */ }
+  Object.keys(MEM).forEach(function(k){
+    if(k.indexOf(prefix) !== 0) return;
+    if(excludePrefix && k.indexOf(excludePrefix) === 0) return;
+    out[k.slice(prefix.length)] = MEM[k];
+  });
+  return out;
+}
+
+function backupBuild(){
+  return {
+    v: 1,
+    app: 'stone-ai-office/event-board',
+    exported_at: new Date().toISOString(),
+    earnings: EARN,
+    done: collectPrefixed('done_', 'done_at_'),
+    done_at: collectPrefixed('done_at_'),
+    urgent: collectPrefixed('urgent_')
+  };
+}
+
+function copyText(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+  }
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+
+function backupMsg(text){
+  var p = document.getElementById('backup-msg');
+  p.textContent = text || '';
+  p.hidden = !text;
+}
+
+/* 같은 지출을 두 번 더하지 않도록 날짜·내용·금액이 모두 같은 기록은 건너뛴다 */
+function backupImport(){
+  var ta = document.getElementById('backup-text');
+  var raw = String(ta.value || '').trim();
+  if(!raw){ backupMsg('붙여넣은 내용이 없어요.'); return; }
+
+  var obj = null;
+  try { obj = JSON.parse(raw); } catch(e){ obj = null; }
+  if(!obj || typeof obj !== 'object' || Array.isArray(obj)){
+    backupMsg('JSON을 읽지 못했어요. 복사한 내용을 그대로 붙여넣어 주세요.');
+    return;
+  }
+  if(!obj.done && !obj.done_at && !obj.urgent && !Array.isArray(obj.earnings)){
+    backupMsg('이 보드의 백업 형식이 아니에요.');
+    return;
+  }
+
+  var nDone = 0, nUrg = 0, nAt = 0, nEarn = 0;
+  if(obj.done && typeof obj.done === 'object'){
+    Object.keys(obj.done).forEach(function(id){
+      var v = String(obj.done[id]);
+      if(v === 'done' || v === 'skip' || v === 'none'){ lsSet('done_' + id, v); nDone++; }
+    });
+  }
+  if(obj.done_at && typeof obj.done_at === 'object'){
+    Object.keys(obj.done_at).forEach(function(id){
+      var v = String(obj.done_at[id] || '');
+      if(!v || /^\d{4}-\d{2}-\d{2}T/.test(v)){ lsSet('done_at_' + id, v); nAt++; }
+    });
+  }
+  if(obj.urgent && typeof obj.urgent === 'object'){
+    Object.keys(obj.urgent).forEach(function(id){
+      var v = obj.urgent[id];
+      if(v === '1' || v === 1 || v === true){ lsSet('urgent_' + id, '1'); nUrg++; }
+      else if(v === '0' || v === 0 || v === false){ lsSet('urgent_' + id, '0'); }
+    });
+  }
+  if(Array.isArray(obj.earnings)){
+    var key = function(r){ return r.date + '|' + r.source + '|' + r.amount; };
+    var have = {};
+    EARN.forEach(function(r){ have[key(r)] = true; });
+    normalize(obj.earnings).forEach(function(r){
+      if(have[key(r)]) return;
+      EARN.push(r);
+      have[key(r)] = true;
+      nEarn++;
+    });
+    if(nEarn) earnSave();
+    renderEarn();
+  }
+
+  renderToday();
+  renderWho();
+  ta.value = '';
+  backupMsg('불러왔어요 · 완료 ' + nDone + '건 · 급함 ' + nUrg + '건 · 수익 ' + nEarn + '건');
+  toast('백업을 불러왔어요');
+}
+
 /* ── 수익 장부 ───────────────────────────────────────── */
 function earnLoad(){
   var raw = lsGet(EKEY);
@@ -758,7 +1056,22 @@ document.getElementById('earn-form').addEventListener('input', function(){ formM
 /* 다른 탭에서 장부를 고치면 따라간다 */
 window.addEventListener('storage', function(ev){
   if(ev.key === EKEY){ earnLoad(); renderEarn(); }
+  if(ev.key && (ev.key.indexOf('done_') === 0 || ev.key.indexOf('urgent_') === 0)){
+    renderKpis();
+    renderToday();
+    renderWho();
+    renderDue();
+  }
 });
+
+document.getElementById('backup-copy').addEventListener('click', function(){
+  var json = JSON.stringify(backupBuild(), null, 1);
+  document.getElementById('backup-text').value = json;
+  copyText(json).then(function(ok){
+    backupMsg(ok ? '백업 JSON을 복사했어요 · 다른 기기에서 붙여넣고 불러오기를 누르세요' : '복사하지 못했어요 · 아래 칸의 내용을 길게 눌러 직접 복사해 주세요');
+  });
+});
+document.getElementById('backup-import').addEventListener('click', backupImport);
 
 /* ── 로드 ────────────────────────────────────────────── */
 function load(){
@@ -774,6 +1087,8 @@ function load(){
       DATA = data.filter(function(e){ return e && e.id && e.end; });
       area.hidden = false;
       renderKpis();
+      renderToday();
+      renderWho();
       render14();
       renderKind();
       renderDue();
@@ -799,6 +1114,9 @@ document.getElementById('f-date').value = TODAY;
 probeStore();         /* 저장 가능 여부만 확인하고 저장은 건드리지 않는다 */
 earnLoad();
 renderEarn();
+document.getElementById('cap-am').textContent = '–';
+document.getElementById('cap-pm').textContent = '–';
+document.getElementById('cap-left').textContent = '–';
 if('requestAnimationFrame' in window) requestAnimationFrame(load); else load();
 })();
 </script>

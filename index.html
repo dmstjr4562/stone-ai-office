@@ -95,6 +95,17 @@
     box-shadow:0 4px 12px -8px rgba(139,94,60,.8);
   }
   .navtab .n-ico{font-size:13px}
+  /* 보드 화면으로 나가는 링크 (탭이 아니라 페이지 이동) */
+  .navlink{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:12.5px;font-weight:600;color:var(--wood);
+    padding:8px 11px;border-radius:12px;border:1.5px solid #f0e4d6;background:#fffdf9;
+    white-space:nowrap;text-decoration:none;
+    transition:color .2s,background .2s,border-color .2s,box-shadow .2s;
+  }
+  .navlink:hover{background:#fdf4e8;border-color:var(--wood-2);color:var(--ink)}
+  .navlink:active{transform:scale(.98)}
+  .navlink .n-ico{font-size:13px}
 
   .topbar-right{display:flex;align-items:center;gap:7px;flex:0 0 auto}
   .crew{display:flex;align-items:center;padding-right:2px}
@@ -672,7 +683,7 @@
     .brand-title h1{font-size:15px}
     .crew,.badge-gold{display:none}
     .badge{font-size:10px;padding:4px 8px}
-    .navtab{font-size:12px;padding:7px 9px}
+    .navtab,.navlink{font-size:12px;padding:7px 9px}
     .page-head{align-items:flex-start}
     .ph-ico{width:38px;height:38px;flex-basis:38px;border-radius:12px;font-size:17px}
     .map-card{padding:6px;border-radius:20px}
@@ -752,6 +763,8 @@
       <button class="navtab" type="button" role="tab" id="tab-dash" aria-selected="false" aria-controls="view-dash" data-tab="dash"><span class="n-ico">📊</span>대시보드</button>
       <button class="navtab" type="button" role="tab" id="tab-cal" aria-selected="false" aria-controls="view-cal" data-tab="cal"><span class="n-ico">📅</span>캘린더</button>
       <button class="navtab" type="button" role="tab" id="tab-limit" aria-selected="false" aria-controls="view-limit" data-tab="limit"><span class="n-ico">⚡</span>AI 한도</button>
+      <a class="navlink" href="./event-board.html"><span class="n-ico" aria-hidden="true">🎯</span>이벤트 보드</a>
+      <a class="navlink" href="./stats.html"><span class="n-ico" aria-hidden="true">📊</span>통계</a>
     </nav>
 
     <div class="topbar-right">
