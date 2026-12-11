@@ -100,7 +100,7 @@ h1,h2,h3,p{margin:0}
 .group-n{font-size:var(--t1);font-weight:700;color:var(--ink3)}
 
 /* 카드 */
-.card{background:var(--surface);border-radius:var(--r-card);padding:var(--s3);box-shadow:var(--shadow);margin-bottom:var(--s2);content-visibility:auto;contain-intrinsic-size:auto 236px}
+.card{background:var(--surface);border-radius:var(--r-card);padding:var(--s3);box-shadow:var(--shadow);margin-bottom:var(--s2)}
 .card[data-state="skip"]{opacity:.72}
 .card[data-urgent="1"]{border:1.5px solid #f6c9d6;box-shadow:0 1px 2px rgba(176,42,76,.06),0 8px 20px -12px rgba(176,42,76,.26)}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:var(--s1);min-height:24px;margin-bottom:var(--s1)}
@@ -426,16 +426,17 @@ function byDeadline(a, b){
 
 /* ── 판단 도우미 ───────────────────────────────────────
    막힘 사유·공식 안내 링크·소요 시간·당첨 정원을 카드에서 바로 보이게 만든다. */
+var GENERIC_LOGIN = '로그인 필요';
 var BLOCKER_RULES = [
-  [/국민생각함|국민신문고/, '국민생각함 로그인'],
+  [/국민생각함|국민신문고/, '국민생각함'],
   [/네이버\s*(로그인|비밀번호)|네이버폼\s*로그인/, '네이버 로그인'],
   [/X\s*(게시물|댓글|계정)|트위터\s*댓글|댓글도\s*남겨야/, 'X 댓글'],
   [/구글\s*로그인|구글폼\s*\(로그인/, '구글 로그인'],
   [/본인인증|아이핀|휴대폰\s*(문자\s*)?인증|휴대전화\s*인증/, '본인인증'],
-  [/재직자|대상\s*제한|학생\s*대상|만\s*\d+\s*세\s*이상\s*[^.]{0,6}대상/, '대상 제한'],
   [/거주지\s*(제한|한정)|경기·서울·인천/, '거주지 제한'],
+  [/재직자|대상\s*제한|학생\s*대상|임직원\s*전용/, '대상 제한'],
   [/회원가입|패널\s*가입/, '회원가입'],
-  [/로그인/, '로그인 필요']
+  [/로그인/, GENERIC_LOGIN]
 ];
 
 function blockersFor(e, st){
@@ -446,7 +447,12 @@ function blockersFor(e, st){
   } else {
     var text = cleanWhy(e.why) + ' ' + (e.note || '');
     for(var i = 0; i < BLOCKER_RULES.length && out.length < 2; i++){
-      if(BLOCKER_RULES[i][0].test(text) && out.indexOf(BLOCKER_RULES[i][1]) < 0) out.push(BLOCKER_RULES[i][1]);
+      var label = BLOCKER_RULES[i][1];
+      if(!BLOCKER_RULES[i][0].test(text)) continue;
+      /* '로그인 필요'는 더 구체적인 막힘이 없을 때만 띄운다 */
+      if(label === GENERIC_LOGIN && out.length) continue;
+      if(label !== GENERIC_LOGIN && out.indexOf(GENERIC_LOGIN) >= 0) out.splice(out.indexOf(GENERIC_LOGIN), 1);
+      if(out.indexOf(label) < 0) out.push(label);
     }
   }
   return out.slice(0, 2);
@@ -529,6 +535,21 @@ function instructText(e, st){
   return L.join('\n');
 }
 
+/* 두 줄을 넘는 설명에만 '펼쳐 보기'를 붙인다(붙인 뒤 실제 높이로 판단) */
+function isClipped(el){ return el.scrollHeight > el.clientHeight + 1; }
+function markMore(){
+  Array.prototype.forEach.call(LIST.querySelectorAll('[data-slot="card"]'), function(card){
+    var note = card.querySelector('[data-f="note"]');
+    var why = card.querySelector('[data-f="why"]');
+    var nClip = !!(note && !note.hidden && isClipped(note));
+    var wClip = !!(why && !why.hidden && isClipped(why));
+    if(nClip) note.setAttribute('data-more', '1');
+    if(wClip) why.setAttribute('data-more', '1');
+    var b = card.querySelector('[data-act="more"]');
+    if(b) b.hidden = !(nClip || wClip);
+  });
+}
+
 function toggleOpen(card){
   var note = card.querySelector('[data-f="note"]');
   var on = !(note && note.classList.contains('is-open'));
@@ -599,13 +620,6 @@ function cardNode(it){
     why.innerHTML = linkify(whyText);
     why.hidden = false;
   }
-
-  /* 긴 설명은 두 줄에서 자르고, 누르면 전체가 펼쳐진다 */
-  var longNote = (e.note || '').length > 52;
-  var longWhy = whyText.length > 44;
-  if(longNote) note.setAttribute('data-more', '1');
-  if(longWhy) why.setAttribute('data-more', '1');
-  node.querySelector('[data-act="more"]').hidden = !(longNote || longWhy);
 
   /* 판단 배지 — 막힘 · 소요 시간 · 당첨 정원 · 공식 안내 */
   var flags = node.querySelector('[data-f="flags"]');
@@ -718,6 +732,7 @@ function render(){
 
   LIST.innerHTML = '';
   LIST.appendChild(frag);
+  markMore();
   LIST.setAttribute('aria-busy', 'false');
 
   var none = items.length === 0;
@@ -895,6 +910,11 @@ LIST.addEventListener('click', function(ev){
     toast('되돌렸어요');
   });
 });
+
+/* 접힌 묶음(완료·마감 지남)을 펼치면 그 안의 카드도 다시 잰다 */
+LIST.addEventListener('toggle', function(ev){
+  if(ev.target && ev.target.tagName === 'DETAILS') markMore();
+}, true);
 
 /* 통계 화면에서 백업을 불러오는 등 다른 탭이 상태를 바꾸면 즉시 따라간다 */
 window.addEventListener('storage', function(ev){
