@@ -819,7 +819,7 @@
     "why": "맥북·에어팟·3만원권 등 고액 경품 포함, 총 313명",
     "note": "정답자 추첨. 에너지정책소통센터와 E2U 카카오톡 채널 이용 후 구글폼 작성. 폼 접속 시 Google 계정 로그인 안내가 표시됨. E2U 채널 추가·알림 설정 화면 캡처 제출 및 상세 의견 작성은 당첨 확률을 높이는 선택 항목. 공식 공지: https://www.e-policy.or.kr/web/lay1/bbs/S1T15C17/A/1/view.do?article_seq=6787&cpage=1&rows=10&condition=&keyword=&orderby=",
     "quiz": "① 에너지 정책소통센터",
-    "res": "direct",
+    "res": "done",
     "capacity": 313,
     "big": true,
     "ownerfix": "미확인"
@@ -1022,6 +1022,6 @@
     "capacity": 50,
     "big": true,
     "ownerfix": "hp",
-    "res": "direct"
+    "res": "done"
   }
 ]
