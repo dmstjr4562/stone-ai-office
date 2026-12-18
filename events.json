@@ -1588,5 +1588,77 @@
     "capacity": 133,
     "big": true,
     "ownerfix": "상품권·모바일 쿠폰 경품으로 선호에 부합; 폼 로그인·ID 요구 여부 미확인"
+  },
+  {
+    "id": "20261219-kca-innovation",
+    "title": "2026년 KCA 혁신과제 국민 체감도 조사표",
+    "org": "한국소비자원",
+    "prize": "디지털 온누리상품권 2만원권 60명",
+    "end": "2026-12-23",
+    "found": "2026-12-19",
+    "kind": "lottery",
+    "url": "https://form.naver.com/response/78Jo0sCkMwQ",
+    "res": "done",
+    "note": "2026-12-19 단무지 김은석·이아형 2인 응모 완료"
+  },
+  {
+    "id": "20261219-kca-national-agenda",
+    "title": "2026년 KCA 국정과제 국민체감도 설문조사",
+    "org": "한국소비자원",
+    "prize": "디지털 온누리상품권 2만원권 50명",
+    "end": "2026-12-23",
+    "found": "2026-12-19",
+    "kind": "lottery",
+    "url": "https://form.naver.com/response/IT7o18tHJUg",
+    "res": "done",
+    "note": "2026-12-19 단무지 김은석·이아형 2인 응모 완료"
+  },
+  {
+    "id": "20261219-gangnam-culture-pr",
+    "title": "2026년 12월 강남문화재단 〈홍보 이벤트 만족도 조사〉",
+    "org": "강남문화재단",
+    "prize": "모바일 기프티콘",
+    "end": "2026-12-27",
+    "found": "2026-12-19",
+    "kind": "lottery",
+    "url": "https://form.naver.com/response/JWE3vkc5d1B",
+    "res": "done",
+    "note": "2026-12-19 단무지 김은석·이아형 2인 응모 완료 (12/28 개별 연락)"
+  },
+  {
+    "id": "20261219-sh-integrity-quiz",
+    "title": "SH 청렴일보 – 도전! 시민 팩트체커(퀴즈)",
+    "org": "서울주택도시개발공사",
+    "prize": "메가커피 카페라떼 기프티콘 100명",
+    "end": "2026-12-24",
+    "found": "2026-12-19",
+    "kind": "lottery",
+    "url": "https://form.naver.com/response/IMG7wP92VsG",
+    "res": "done",
+    "note": "2026-12-19 단무지 김은석·이아형 2인 응모 완료"
+  },
+  {
+    "id": "20261219-koagi-webzine",
+    "title": "〈녹녹, 자연을 두드리다〉 한수정 사보 2026 가을·겨울호 만족도 평가",
+    "org": "한국수목원정원관리원",
+    "prize": "투썸 아메리카노 기프티콘 20명",
+    "end": "2027-01-08",
+    "found": "2026-12-19",
+    "kind": "lottery",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSd3rbBoEpR9TrSgZz-jen6KpsFy11g1o3d9N9kP2i7AgmaAhw/viewform",
+    "res": "done",
+    "note": "2026-12-19 단무지 김은석 1인 응모 완료 (Google 계정 1회 제한)"
+  },
+  {
+    "id": "20261219-mofe-polarization",
+    "title": "재정경제부 양극화 완화 정책제안 공모",
+    "org": "재정경제부",
+    "prize": "문화상품권 2만원 상당 200명",
+    "end": "2026-12-31",
+    "found": "2026-12-19",
+    "kind": "lottery",
+    "url": "https://form.naver.com/response/Gd9NxO7tNxg",
+    "res": "done",
+    "note": "2026-12-19 단무지 김은석·이아형 2인 응모 완료"
   }
 ]
