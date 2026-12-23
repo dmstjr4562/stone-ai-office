@@ -2135,7 +2135,9 @@
     "found": "2026-12-23",
     "kind": "lottery",
     "url": "https://webzine.smc.seoul.kr/2026/12/event.html",
-    "note": "무로그인 6문제 낱말퀴즈. 웹 검색 기준 마감 12/30(공식 페이지 500 에러로 실시간 확인 필요)."
+    "note": "무로그인 6문제 낱말퀴즈. 웹 검색 기준 마감 12/30(공식 페이지 500 에러로 실시간 확인 필요). | 2026-12-24 단무지 2인 제출 완료",
+    "res": "done",
+    "doneAt": "2026-12-24"
   },
   {
     "id": "bpa-homepage-survey-2026",
@@ -2157,7 +2159,8 @@
     "found": "2026-12-23",
     "kind": "lottery",
     "url": "https://gsis.kwdi.re.kr/gsis/kr/event/EventView.html",
-    "note": "무로그인 2문항 퀴즈 (웹 검색 기준)."
+    "note": "무로그인 2문항 퀴즈 (웹 검색 기준). | 2026-12-24 이벤트준비중 제외",
+    "res": "not_open"
   },
   {
     "id": "nabo-fiscal-quiz-2026-12",
@@ -2168,7 +2171,9 @@
     "found": "2026-12-23",
     "kind": "lottery",
     "url": "https://www.nabo.go.kr/ko/fiscalQuiz/quiz.do?key=2507040020",
-    "note": "무로그인 4지선다 1문항 (웹 검색 기준)."
+    "note": "무로그인 4지선다 1문항 (웹 검색 기준). | 2026-12-24 단무지 2인 제출 완료",
+    "res": "done",
+    "doneAt": "2026-12-24"
   },
   {
     "id": "seoul-edu-basic-campaign-2026",
@@ -2179,6 +2184,8 @@
     "found": "2026-12-23",
     "kind": "lottery",
     "url": "https://campaign.daum-kg.net/edu4all/",
-    "note": "무로그인 캠페인 3종 (웹 검색 기준, 각 이벤트 개별 참여)."
+    "note": "무로그인 캠페인 3종 (웹 검색 기준, 각 이벤트 개별 참여). | 2026-12-24 단무지 2인 제출 완료",
+    "res": "done",
+    "doneAt": "2026-12-24"
   }
 ]
