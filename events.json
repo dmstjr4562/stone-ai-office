@@ -1907,6 +1907,22 @@
   "doneAt": "2026-12-24"
  },
  {
+  "id": "gov24-improvement-opinion-2026",
+  "title": "2026년 정부24 개선의견 이벤트",
+  "org": "행정안전부 정부24",
+  "prize": "네이버페이 1만원권",
+  "end": "2026-12-30 (마감 시각 미확인)",
+  "found": "2026-12-24",
+  "kind": "lottery",
+  "url": "https://intraplus.gov.kr/mngpor/otsd/surveyMng/srvyUrl.do?param=6d454e1b8902a98ce3a262f056e443932682f8aef8e9b22071cfa111b3d3db38:6c60e1d6e425c35b8af67a9d8dbe4949:lHdVIpeyQ1mgAUY+ndvITspRZJaiHMplLsImCR3IfHAMOfs4LUqozbvhd/9CLPalD1WoqpjxokIDjcjli6WuNA==",
+  "why": "공식 안내에 1만원권 400명과 12월 30일까지의 기간이 기재되어 있고, 직접 설문 페이지가 열려 있었습니다.",
+  "note": "정부24 회원 로그인이 필요합니다. 폼은 성명·연락처 및 개인정보 동의를 요구하고, 네 가지 주제 중 하나에 구체적인 개선 의견을 작성하도록 안내합니다. 공식 안내: https://www.instagram.com/p/DgyfBMrTKid/ ; https://blog.naver.com/korea_gov/224511579543?fromRss=true&trackingCode=rss · 미확인",
+  "res": "",
+  "capacity": 400,
+  "big": true,
+  "ownerfix": "미확인"
+ },
+ {
   "id": "20261217-ekr-webzine-quiz",
   "title": "〈흙사랑 물사랑〉 11+12월호 퀴즈 이벤트",
   "org": "한국농어촌공사",
@@ -2142,6 +2158,22 @@
   "quiz": "미확인",
   "res": "",
   "capacity": 6000,
+  "big": true,
+  "ownerfix": "미확인"
+ },
+ {
+  "id": "gunsan-official-channel-survey-2026",
+  "title": "2026년 군산시 공식 홍보채널 이용 만족도 조사",
+  "org": "군산시",
+  "prize": "CJ상품권 1만원권",
+  "end": "2026-12-31 (마감 시각 미확인)",
+  "found": "2026-12-24",
+  "kind": "lottery",
+  "url": "https://form.naver.com/response/K2yehtXILkv",
+  "why": "군산시 공식 공지에서 경품·인원·기간을 확인했고, 연결된 네이버폼이 열려 있었습니다.",
+  "note": "공식 공지에는 설문 후 경품 발송을 위한 정보 입력이 필요할 수 있다고 안내되어 있습니다. 공식 공지: https://www.instagram.com/p/DhMTSQNpAyP/ ; 공지의 연결 링크: https://naver.me/x8k3iKbI · 2027-01-08 발표 예정",
+  "res": "",
+  "capacity": 100,
   "big": true,
   "ownerfix": "미확인"
  },
