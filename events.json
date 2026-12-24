@@ -1727,6 +1727,22 @@
   "ownerfix": "미확인"
  },
  {
+  "id": "education-facility-satisfaction-2026",
+  "title": "2026년도 교육시설 이용자 만족도 조사",
+  "org": "교육부 (국립창원대학교 공지)",
+  "prize": "모바일 쿠폰 (금액 미확인)",
+  "end": "2026-12-26 (마감 시각 미확인)",
+  "found": "2026-12-25",
+  "kind": "lottery",
+  "url": "https://forms.gle/TDAKVjyeWMfMhgnXA",
+  "why": "공식 공지와 실제 응답 페이지를 확인했으며, 추첨 인원이 1,000명입니다.",
+  "note": "대상은 전국 대학생 및 교직원으로 안내되어 있습니다. 공식 공지: https://www.changwon.ac.kr/some/na/ntt/selectNttInfo.do?nttSn=1449847&mi=16835 · 미확인",
+  "res": "",
+  "capacity": 1000,
+  "big": true,
+  "ownerfix": "미확인"
+ },
+ {
   "id": "incheon-urban-regeneration-satisfaction-202612",
   "title": "인천광역시 도시재생지원센터 홈페이지 만족도 조사",
   "org": "인천광역시 도시재생지원센터",
@@ -2194,6 +2210,23 @@
   "ownerfix": "미확인"
  },
  {
+  "id": "kb-liivm-name-guessing-202612",
+  "title": "12월 이름맞히기 이벤트",
+  "org": "KB Liiv M (KB국민은행 운영)",
+  "prize": "신세계·이마트 모바일 상품권 10만원권",
+  "end": "2026-12-31 (마감 시각 미확인)",
+  "found": "2026-12-25",
+  "kind": "lottery",
+  "url": "https://m.liivm.com/biz/event/ongoing-detailed/01/EVT0001953",
+  "why": "공식 행사 페이지에서 10만원 상품권, 30명, 기간 및 응모 안내를 확인했습니다.",
+  "note": "만 19세 이상 개인 고객 대상이며, KB Star Banking 국민인증서 인증과 마케팅·광고성 메시지 동의가 필요합니다. 공식 안내: https://www.instagram.com/p/DhUvxoAy8xU/ ; 퀴즈 답 보조 근거: https://www.newsway.co.kr/news/view?ud=2026122210042209328 · 2027-01-31까지 SMS 발송 예정",
+  "quiz": "KB모바일",
+  "res": "",
+  "capacity": 30,
+  "big": true,
+  "ownerfix": "미확인"
+ },
+ {
   "id": "nongshim-neoguri-202612",
   "title": "매콤마요 볶음너구리 출시기념 이벤트",
   "org": "농심(너구리)",
@@ -2254,6 +2287,22 @@
   "note": "참여 자격이 제한적입니다: 2006-01-01~2008-12-31 출생 LG U+ 고객 중 대상 Galaxy Z Fold8 또는 S26 시리즈 기기를 사용해야 합니다. Gemini로 버킷리스트를 만들고 필수 해시태그와 함께 공개 SNS에 게시한 뒤 게시물 URL과 정보를 제출해야 합니다. 공식 상세 안내: https://www.lguplus.com/static-evet/pc-contents/html/event/82613/PC/TOP_HTML.html?20261119171922500 · 미확인 | 2026-12-24 연령(2006~2008년생)·지정 단말 제한으로 제외 · skip",
   "res": "",
   "capacity": 161,
+  "big": true,
+  "ownerfix": "미확인"
+ },
+ {
+  "id": "national-heritage-selection-2027",
+  "title": "2027년 국민과 함께하는 올해의 자연유산(천연기념물·명승) 선정 이벤트",
+  "org": "국가유산청",
+  "prize": "1만원 상당 모바일 상품권",
+  "end": "2026-12-31 24:00 KST (공지 표기)",
+  "found": "2026-12-25",
+  "kind": "lottery",
+  "url": "https://www.epeople.go.kr/nep/thk/qstnr/selectQstnrThinkBoxDetailPage.npaid?ideaRegNo=1AE-2612-0000802",
+  "why": "공식 참여 페이지에서 진행 중 상태, 기간, 상품과 인원을 확인했습니다.",
+  "note": "5개 이상 후보를 선택하는 투표이며, 응모 시 이름·연락처와 개인정보 동의가 필요합니다. 공식 공지와 직접 참여 페이지: https://www.epeople.go.kr/nep/thk/qstnr/selectQstnrThinkBoxDetailPage.npaid?ideaRegNo=1AE-2612-0000802 · 미확인",
+  "res": "",
+  "capacity": 30,
   "big": true,
   "ownerfix": "미확인"
  },
