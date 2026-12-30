@@ -2231,6 +2231,22 @@
   "res": ""
  },
  {
+  "id": "cha-natural-heritage-vote-2027",
+  "title": "2027년 국민과 함께하는 올해의 자연유산 선정",
+  "org": "국가유산청",
+  "prize": "1만원 상당 모바일 상품권",
+  "end": "2026-12-31",
+  "found": "2026-12-30",
+  "kind": "lottery",
+  "url": "https://www.epeople.go.kr/nep/thk/qstnr/selectQstnrThinkBoxDetailPage.npaid?ideaRegNo=1AE-2612-0000802",
+  "why": "1만원 상당 상품권 30명 추첨",
+  "note": "대한민국 국민 대상. 후보 5개 이상 선택; 이름과 연락처 명의 일치 필요. · 미확인",
+  "res": "",
+  "capacity": 30,
+  "big": false,
+  "ownerfix": "미확인"
+ },
+ {
   "id": "e20261210_01",
   "title": "2026년 외교부 공공데이터 대국민 수요조사",
   "org": "외교부",
@@ -2296,6 +2312,22 @@
   "big": false,
   "ownerfix": "auto",
   "res": "done"
+ },
+ {
+  "id": "kocca-game-trends-vol79-2026",
+  "title": "글로벌 게임산업 트렌드 Vol.79 만족도 조사",
+  "org": "한국콘텐츠진흥원",
+  "prize": "배달의민족 2만원권 20명, LED 키캡 키링 10명",
+  "end": "2026-12-31",
+  "found": "2026-12-30",
+  "kind": "lottery",
+  "url": "https://www.kocca.kr/global/2026_9+10/survey.html",
+  "why": "배달의민족 2만원권 추첨",
+  "note": "앞서 발송된 한국콘텐츠진흥원 SNS 만족도 조사와 별개. 경품 응모 동의 필요. · 미확인",
+  "res": "",
+  "capacity": 30,
+  "big": false,
+  "ownerfix": "미확인"
  },
  {
   "id": "krc-webzine-quiz-2026",
@@ -2447,6 +2479,22 @@
   "capacity": 133,
   "big": true,
   "ownerfix": "상품권·모바일 쿠폰 경품으로 선호에 부합; 폼 로그인·ID 요구 여부 미확인"
+ },
+ {
+  "id": "yesan-top-news-2026",
+  "title": "군민이 직접 뽑는 2026 예산군 10대 뉴스",
+  "org": "예산군",
+  "prize": "배달의민족 모바일상품권 1만원권",
+  "end": "2026-12-31",
+  "found": "2026-12-30",
+  "kind": "lottery",
+  "url": "https://naver.me/FkaiFaoS",
+  "why": "배달의민족 1만원권 30명 추첨",
+  "note": "공식 SNS 팔로우와 이벤트 게시물에 참여완료 댓글 필요. 응모 폼에 종료 시각 12월 31일 09:00 표시. · 2027-01-05",
+  "res": "",
+  "capacity": 30,
+  "big": false,
+  "ownerfix": "미확인"
  },
  {
   "id": "seoul-soulspot-mission-tour-2026",
@@ -2655,6 +2703,23 @@
   "note": "5개 이상 후보를 선택하는 투표이며, 응모 시 이름·연락처와 개인정보 동의가 필요합니다. 공식 공지와 직접 참여 페이지: https://www.epeople.go.kr/nep/thk/qstnr/selectQstnrThinkBoxDetailPage.npaid?ideaRegNo=1AE-2612-0000802 · 미확인 · 2026-12-28 단무지 확인 보류(브라우저 터널 오류·국민생각함 로그인 필수).",
   "res": "",
   "capacity": 30,
+  "big": true,
+  "ownerfix": "미확인"
+ },
+ {
+  "id": "seoul-mvoting-quiz-2026",
+  "title": "엠보팅 퀴즈 이벤트 및 서비스 이용 의견 조사",
+  "org": "서울특별시 디지털정책과",
+  "prize": "커피 기프티콘",
+  "end": "2027-01-05 23:59",
+  "found": "2026-12-30",
+  "kind": "lottery",
+  "url": "https://mvoting.seoul.go.kr/100157",
+  "why": "퀴즈 정답자 중 500명 추첨",
+  "note": "퀴즈 3문항을 모두 맞힌 뒤 서비스 이용 의견 조사에 참여. · 2027년 1월 중 개별 안내",
+  "quiz": "1. 서울온 / 2. 카카오·네이버 / 3. 서울시 정책에 대한 시민 의견수렴 및 투표",
+  "res": "",
+  "capacity": 500,
   "big": true,
   "ownerfix": "미확인"
  },
